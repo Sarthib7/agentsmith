@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
-"""Compose harness rule files from module fragments.
+"""Compose harness files from module fragments.
 
-    python3 scripts/compose.py            write build/AGENTS.md and build/CLAUDE.md
-    python3 scripts/compose.py --check    exit 1 if the committed output is stale
+    python3 scripts/compose.py            write every target into build/
+    python3 scripts/compose.py --check    exit 1 if a committed output is stale
     python3 scripts/compose.py --out DIR  write somewhere other than build/
 
 Each module under plugin/modules/<id>/ owns one module.json manifest and one
 fragment.md. Composition joins fragments in manifest order with no added
-separators, so the output equals the source file byte for byte. The first
-target is Claude Code, which reads one flat file. Later targets add renderers,
-not new sources.
+separators, so the output equals the source file byte for byte.
+
+Two targets exist. claude reads one flat policy file, so it receives every
+fragment whose targets include claude. omp reads model roles from one section
+of its config, so it receives only the fragments whose targets include omp.
 """
 
 import json
@@ -31,8 +33,8 @@ REQUIRED_KEYS = (
     "enabled",
 )
 
-# A target owns one or more output files. Every file gets the same rendered text.
-TARGET_FILES = {"claude": ("AGENTS.md", "CLAUDE.md")}
+# A target owns its output files. Each renderer keeps the same byte-exact rule.
+TARGET_FILES = {"claude": ("AGENTS.md", "CLAUDE.md"), "omp": ("omp-model-roles.yml",)}
 
 
 class ManifestError(ValueError):
@@ -137,18 +139,34 @@ def validate(modules):
     return modules
 
 
-def render(modules, target="claude"):
-    """Return the concatenated fragments that target receives."""
-    if target not in TARGET_FILES:
-        raise ManifestError(
-            f"target {target!r} has no renderer. Known targets: {sorted(TARGET_FILES)}"
-        )
-    enabled = [
-        module
+def _policy_text(modules):
+    """Flat-file policy text: every enabled fragment whose target is claude."""
+    return "".join(
+        module["fragment"]
         for module in modules
-        if module["enabled"] and target in module["targets"]
-    ]
-    return "".join(module["fragment"] for module in enabled)
+        if module["enabled"] and "claude" in module["targets"]
+    )
+
+
+def _model_text(modules):
+    """OMP model roles: every enabled fragment whose target is omp."""
+    return "".join(
+        module["fragment"]
+        for module in modules
+        if module["enabled"] and "omp" in module["targets"]
+    )
+
+
+RENDERERS = {"claude": _policy_text, "omp": _model_text}
+
+
+def render(modules, target="claude"):
+    """Return the text that target receives."""
+    if target not in RENDERERS:
+        raise ManifestError(
+            f"target {target!r} has no renderer. Known targets: {sorted(RENDERERS)}"
+        )
+    return RENDERERS[target](modules)
 
 
 def output_paths(out_dir, target="claude"):
@@ -195,19 +213,24 @@ def main(argv):
         return 2
 
     modules = validate(load_modules())
+    targets = sorted(TARGET_FILES)
 
     if check_only:
-        stale = stale_paths(modules, out_dir)
+        stale = [
+            path for target in targets for path in stale_paths(modules, out_dir, target)
+        ]
         if stale:
             print("stale: " + ", ".join(str(path) for path in stale))
             print("run: python3 scripts/compose.py")
             return 1
-        print(f"up to date: {', '.join(str(path) for path in output_paths(out_dir))}")
+        fresh = [
+            str(path) for target in targets for path in output_paths(out_dir, target)
+        ]
+        print(f"up to date: {', '.join(fresh)}")
         return 0
 
-    paths = write(modules, out_dir)
-    lines = len(render(modules).splitlines())
-    print(f"wrote {', '.join(str(path) for path in paths)} ({lines} lines)")
+    paths = [str(path) for target in targets for path in write(modules, out_dir, target)]
+    print(f"wrote {', '.join(paths)}")
     return 0
 
 

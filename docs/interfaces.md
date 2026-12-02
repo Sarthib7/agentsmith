@@ -79,7 +79,7 @@ Interface ID: compose-v1
 Provider: `scripts/compose.py`, functions `load_modules()`, `validate()`, and `render()`
 Consumers: `tests/test_compose.py`, `.github/workflows/validate.yml`, `build/AGENTS.md`, `build/CLAUDE.md`
 
-Each module lives at `plugin/modules/<id>/` and holds `module.json` plus `fragment.md`. `render()` joins enabled fragments whose `targets` contain the target name, in ascending `order`, with no added separators. The first target is `claude`, which owns `AGENTS.md` and `CLAUDE.md`. The two files receive identical text.
+Each module lives at `plugin/modules/<id>/` and holds `module.json` plus `fragment.md`. `render()` joins enabled fragments whose `targets` contain the target name, in ascending `order`, with no added separators. Two targets exist. `claude` owns `AGENTS.md` and `CLAUDE.md`, which receive identical policy text. `omp` owns `omp-model-roles.yml`, which receives only the `models` fragment. Machine keys in `~/omp-config/config.yml`, such as theme, providers, and skill paths, stay hand-managed in the live file.
 
 `validate()` rejects a missing key, a directory and manifest id that disagree, a duplicate id, order, or provide, a non-integer order, a non-boolean `enabled`, a non-string list member, a fragment that does not end with a newline, an unknown target, an unknown requirement, and a requires cycle.
 

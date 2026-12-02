@@ -13,6 +13,25 @@ compose = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(compose)
 
 LIVE_RULES = pathlib.Path.home() / "AGENTS.md"
+LIVE_OMP = pathlib.Path.home() / "omp-config" / "config.yml"
+
+
+def role_pairs(text):
+    """Map 'section.key' to value for the flat YAML blocks this repo renders."""
+    pairs = {}
+    section = None
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if not line.startswith(" "):
+            section = stripped.split(":", 1)[0]
+            continue
+        if ":" not in stripped:
+            continue
+        key, value = stripped.split(":", 1)
+        pairs[f"{section}.{key.strip()}"] = value.strip()
+    return pairs
 
 
 def manifest(module_id, order, requires=(), targets=("claude",), fragment="text\n"):
@@ -32,7 +51,7 @@ def manifest(module_id, order, requires=(), targets=("claude",), fragment="text\
 class ComposeTests(unittest.TestCase):
     def test_manifests_validate(self):
         modules = compose.validate(compose.load_modules())
-        self.assertEqual(len(modules), 10)
+        self.assertEqual(len(modules), 11)
         self.assertEqual(
             [module["order"] for module in modules], sorted(module["order"] for module in modules)
         )
@@ -43,16 +62,32 @@ class ComposeTests(unittest.TestCase):
 
     def test_render_matches_committed_build(self):
         modules = compose.validate(compose.load_modules())
-        for name in compose.TARGET_FILES["claude"]:
-            path = compose.DEFAULT_OUT / name
-            with self.subTest(name=name):
-                self.assertTrue(path.exists(), f"{path} is missing; run scripts/compose.py")
-                self.assertEqual(path.read_text(encoding="utf-8"), compose.render(modules))
+        for target, names in compose.TARGET_FILES.items():
+            for name in names:
+                path = compose.DEFAULT_OUT / name
+                with self.subTest(target=target, name=name):
+                    self.assertTrue(path.exists(), f"{path} is missing; run scripts/compose.py")
+                    self.assertEqual(
+                        path.read_text(encoding="utf-8"), compose.render(modules, target)
+                    )
 
     @unittest.skipUnless(LIVE_RULES.exists(), "live ~/AGENTS.md is absent")
     def test_render_matches_live_global_rules(self):
         modules = compose.validate(compose.load_modules())
         self.assertEqual(compose.render(modules), LIVE_RULES.read_text(encoding="utf-8"))
+
+    @unittest.skipUnless(LIVE_OMP.exists(), "live ~/omp-config/config.yml is absent")
+    def test_omp_roles_match_live_config(self):
+        modules = compose.validate(compose.load_modules())
+        generated = role_pairs(compose.render(modules, "omp"))
+        live = role_pairs(LIVE_OMP.read_text(encoding="utf-8"))
+        mismatched = {
+            key: (value, live.get(key))
+            for key, value in generated.items()
+            if live.get(key) != value
+        }
+        self.assertTrue(generated, "the omp renderer returned no role lines")
+        self.assertEqual(mismatched, {})
 
     def test_duplicate_order_is_rejected(self):
         modules = [manifest("one", 10), manifest("two", 10)]
@@ -82,7 +117,8 @@ class ComposeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(compose.main(["--check", "--out", directory]), 1)
-                compose.write(modules, directory)
+                for target in compose.TARGET_FILES:
+                    compose.write(modules, directory, target)
                 self.assertEqual(compose.main(["--check", "--out", directory]), 0)
 
 

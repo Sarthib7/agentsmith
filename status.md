@@ -242,3 +242,11 @@ VERIFIED: `plugin/modules/` holds 10 modules. `python3 -B scripts/compose.py --c
 VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`, covering 25 existing tests and 9 new ones. A one line fragment mutation made `compose.py --check` exit 1; the restore exited 0.
 
 VERIFIED scope limit: every manifest declares `targets: ["claude"]`. The OMP and DSH renderers do not exist, so no manifest claims an output that is missing. `~/AGENTS.md` remains the live file and was not modified by this change.
+
+## OMP model roles checkpoint, 2026-12-02
+
+VERIFIED: `plugin/modules/models/` holds the OMP role mapping and targets `omp`. `scripts/compose.py` renders `build/omp-model-roles.yml` from it and now writes every target by default. `--check` returned `up to date` for three files.
+
+VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 40 tests in 0.990s ... OK`. The new test compares every rendered `modelRoles` and `agentModelOverrides` entry with the live `~/omp-config/config.yml`; it reports a mismatch instead of a pass when a role differs.
+
+VERIFIED scope limit: `~/omp-config/config.yml` was not modified. The rendered block is a canonical record and a drift check, not an applied setting. Applying it is a separate, explicit step.
