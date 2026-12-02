@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-10-23
+Last updated: 2026-12-02
 Updated by: coordinator
 Current phase: Harness experiment instruction-layer rollout
 
@@ -40,6 +40,7 @@ VERIFIED negative controls: The original missing-input behavior and the pre-corr
 
 ## Completed
 
+- MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED, the 213 line global policy is split into 10 modules under `plugin/modules/`, and `scripts/compose.py` renders `build/AGENTS.md` and `build/CLAUDE.md`. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
 - REPO-METADATA, owner coordinator, status Completed: VERIFIED, GitHub's About fields now include the website URL and the full setup description. `rules/README.md` includes the migration approval gate.
 - HARNESS-AUDIT, owner setup-reviewer, status Completed: REPORTED, the initial Claude example had one differing field and one field absent locally. VERIFIED by coordinator after correction: all 19 remaining Claude fields and all 21 OMP fields match their local sources.
 - RELEASE-SKILLS, owner coordinator, status Completed: VERIFIED, commit `0d61289` was pushed to `main`. Git returned `3fa86f9..0d61289  main -> main`.
@@ -231,3 +232,31 @@ VERIFIED: The integrated site branch builds six pages, two Anatomy views, and 14
 VERIFIED sampled UI: Brave rendered the workflow at desktop width 1200 and phone width 390. The document and measured process containers fit both widths. The phone Rules and Architecture pages exposed the new guide and fit the document width. Keyboard activation of Architecture's Workflows link reached the experiment section. The browser error log was empty for that local navigation check. Screenshots were inspected; these checks do not certify arbitrary browsers or accessibility.
 
 This checkpoint records the site changes before their own publication. Private global installation and runtime configuration remain outside scope. The packaging and controlled fixture results do not establish real-task model benefits or automatic enforcement.
+
+## Module composition checkpoint, 2026-12-02
+
+REPORTED: The user asked for a modular global setup, with every capability packaged as a plugin in the style of DeepSeek Harness, and asked to update this repository at the end.
+
+VERIFIED: `plugin/modules/` holds 10 modules. `python3 -B scripts/compose.py --check` returned `up to date` for `build/AGENTS.md` and `build/CLAUDE.md`. The composed text and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so this change moved no policy sentence.
+
+VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`, covering 25 existing tests and 9 new ones. A one line fragment mutation made `compose.py --check` exit 1; the restore exited 0.
+
+VERIFIED scope limit: every manifest declares `targets: ["claude"]`. The OMP and DSH renderers do not exist, so no manifest claims an output that is missing. `~/AGENTS.md` remains the live file and was not modified by this change.
+
+## OMP model roles checkpoint, 2026-12-02
+
+VERIFIED: `plugin/modules/models/` holds the OMP role mapping and targets `omp`. `scripts/compose.py` renders `build/omp-model-roles.yml` from it and now writes every target by default. `--check` returned `up to date` for three files.
+
+VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 40 tests in 0.990s ... OK`. The new test compares every rendered `modelRoles` and `agentModelOverrides` entry with the live `~/omp-config/config.yml`; it reports a mismatch instead of a pass when a role differs.
+
+VERIFIED scope limit: `~/omp-config/config.yml` was not modified. The rendered block is a canonical record and a drift check, not an applied setting. Applying it is a separate, explicit step.
+
+## Live policy flip, 2026-12-02
+
+REPORTED: The user approved making modules the single source, with the composer writing the live policy file.
+
+VERIFIED: `python3 -B scripts/compose.py --install` printed `installed /Users/sarthiborkar/AGENTS.md, /Users/sarthiborkar/.claude/CLAUDE.md` and two backups, `~/AGENTS.md.bak.20261202-163050` and `~/.claude/CLAUDE.md.bak.20261202-163050`. The live `~/AGENTS.md`, the live `~/.claude/CLAUDE.md`, and `build/AGENTS.md` all returned sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so no rule sentence changed. `~/.agents/AGENTS.md` still symlinks to `~/AGENTS.md`.
+
+VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 41 tests in 0.493s ... OK`, including the new install test that checks the backup content.
+
+VERIFIED limit: this flip makes the module registry authoritative for new edits. An edit written directly to `~/AGENTS.md` now disappears on the next `--install`.

@@ -1,0 +1,16 @@
+{
+  "id": "spec-driven",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 50,
+  "requires": [
+    "index"
+  ],
+  "provides": [
+    "policy:cavekit"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "models",
+  "version": "1.0.0",
+  "kind": "config",
+  "order": 110,
+  "requires": [
+    "delegation"
+  ],
+  "provides": [
+    "config:omp-model-roles"
+  ],
+  "targets": [
+    "omp"
+  ],
+  "enabled": true
+}
