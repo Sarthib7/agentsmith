@@ -1,8 +1,8 @@
 # Status
 
-Last updated: 2026-09-27
+Last updated: 2026-12-02
 Updated by: coordinator
-Current phase: Published and verified
+Current phase: Module composition in review
 
 ## Scope
 
@@ -12,10 +12,11 @@ REPORTED correction: The user clarified that Agentsmith covers rules, workflows,
 
 ## In Progress
 
-None.
+- HARNESS-TARGETS, owner coordinator, status In Progress: OMP and DSH renderers. Every manifest declares `targets: ["claude"]` until those renderers exist, so no manifest claims an output that is missing.
 
 ## Completed
 
+- MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED, the 213 line global policy is split into 10 modules under `plugin/modules/`, and `scripts/compose.py` renders `build/AGENTS.md` and `build/CLAUDE.md`. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests in 0.164s ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
 - REPO-METADATA, owner coordinator, status Completed: VERIFIED, GitHub's About fields now include the website URL and the full setup description. `rules/README.md` includes the migration approval gate.
 - HARNESS-AUDIT, owner setup-reviewer, status Completed: REPORTED, the initial Claude example had one differing field and one field absent locally. VERIFIED by coordinator after correction: all 19 remaining Claude fields and all 21 OMP fields match their local sources.
 - RELEASE-SKILLS, owner coordinator, status Completed: VERIFIED, commit `0d61289` was pushed to `main`. Git returned `3fa86f9..0d61289  main -> main`.

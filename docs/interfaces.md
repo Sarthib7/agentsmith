@@ -48,6 +48,20 @@ Escape skill metadata as HTML. Browser code uses textContent for text updates. S
 
 VERIFIED: The site builder returned `OK website: setup homepage and 147 skills in _site/`. Local Chrome returned `homepage: passed`, `homepage_to_catalog: passed`, and `source_links: 147`. Both pages fit widths 320, 390, 768, and 1440. The checks did not test a public deployment.
 
+## Rule composition
+
+Interface ID: compose-v1
+Provider: `scripts/compose.py`, functions `load_modules()`, `validate()`, and `render()`
+Consumers: `tests/test_compose.py`, `.github/workflows/validate.yml`, `build/AGENTS.md`, `build/CLAUDE.md`
+
+Each module lives at `plugin/modules/<id>/` and holds `module.json` plus `fragment.md`. `render()` joins enabled fragments whose `targets` contain the target name, in ascending `order`, with no added separators. The first target is `claude`, which owns `AGENTS.md` and `CLAUDE.md`. The two files receive identical text.
+
+`validate()` rejects a missing key, a directory and manifest id that disagree, a duplicate id, order, or provide, a non-integer order, a non-boolean `enabled`, a non-string list member, a fragment that does not end with a newline, an unknown target, an unknown requirement, and a requires cycle.
+
+`--check` exits 1 and names the stale files when an output differs from the current rendering. CI runs it on every push and pull request, then fails when `build/` changes without a matching module change.
+
+VERIFIED: `build/AGENTS.md` and `build/CLAUDE.md` have sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, the same as the live `~/AGENTS.md`. Composing 10 modules returns 213 lines.
+
 ## Least confident decisions
 
 1. INFERRED: Five existing catalog sections can remain the main filters. Task groups and search provide finer navigation.

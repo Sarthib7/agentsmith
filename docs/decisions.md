@@ -16,6 +16,20 @@ VERIFIED: Local Chrome returned `homepage: passed` and `homepage_to_catalog: pas
 
 VERIFIED: The OMP snapshot comparison returned `OMP exported fields checked: 7; mismatches: []`. Only the public example changed. The comparison did not test provider access or model availability.
 
+## Module composition
+
+Date: 2026-12-02
+Owner: coordinator
+Status: Completed
+
+REPORTED: The user asked for a modular global setup, with every capability packaged as a plugin in the style of DeepSeek Harness, and asked to update the repository at the end.
+
+INFERRED decision: make `plugin/modules/<id>/` the source of truth and compose one rules file per harness, instead of editing a single 213 line file. A manifest makes order, requirements, and targets checkable. The smallest working version reuses the existing generator pattern: a script with a `--check` mode, tests under `tests/`, and a CI step.
+
+INFERRED decision: keep `~/AGENTS.md` as the live file until the harness targets exist. Two copies are guarded by a test that compares the composed output with the live file, so drift fails loudly.
+
+VERIFIED: composing the 10 modules returns 213 lines with sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, equal to the live `~/AGENTS.md`. `compose.py --check` exited 1 after a one line fragment change and 0 after restore. The `validate()` function rejects a duplicate order, a requires cycle, an unknown target, and a fragment without a trailing newline.
+
 ## Static catalog
 
 REPORTED: The user chose both GitHub documentation and a searchable Pages site.

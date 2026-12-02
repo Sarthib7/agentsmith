@@ -19,6 +19,9 @@ jobs:
       - name: Run tests
         run: python3 -B -m unittest discover -s tests -v
 
+      - name: Check composed rules
+        run: python3 -B scripts/compose.py --check
+
       - name: Build catalog
         run: python3 -B scripts/build-index.py
 
@@ -26,7 +29,7 @@ jobs:
         run: python3 -B scripts/build-site.py
 
       - name: Check generated files
-        run: git diff --exit-code -- SKILLS.md skills.sh.json README.md
+        run: git diff --exit-code -- SKILLS.md skills.sh.json README.md build/
 
       - name: Check whitespace
         run: git diff --check

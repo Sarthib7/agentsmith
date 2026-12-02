@@ -10,11 +10,12 @@ Oh My Pi (`omp`) is my primary harness. This repository records how I configure 
 
 ## Explore the setup
 
-<!-- VERIFIED: The linked rules, workflows, configuration example, and skill catalog define these four parts. -->
+<!-- VERIFIED: The linked rules, workflows, configuration example, module registry, and skill catalog define these parts. The composer joins 10 module fragments into one rules file. -->
 
 | Part | What it does | Start here |
 |---|---|---|
 | Rules | Govern how agents work and when they need approval. | [Rules guide](rules/README.md), [rules snapshot](rules/AGENTS.md) |
+| Composition | Joins module fragments into one rules file per harness. | [Module registry](plugin/modules/), [compose contract](docs/interfaces.md) |
 | Workflows | Coordinate agents and record decisions. | [Agent orchestration](workflows/orchestration.md), [repository protocol](workflows/agentic-engineering.md) |
 | OMP harness | Runs sessions and tool tasks with assigned model roles. | [OMP config example](rules/omp-config.example.yml), [operating workflow](workflows/orchestration.md) |
 | Skills | Provide instructions for specific tasks. | [Searchable catalog](https://sarthib7.github.io/agentsmith/skills.html), [GitHub index](SKILLS.md) |
@@ -75,7 +76,7 @@ The [skills CLI](https://github.com/vercel-labs/skills) supports Claude Code, Co
 
 [Collected skills](skills/) contain procedures gathered for my setup. [My skills](my-skills/) contain skills attributed to `sarthib7`. [Attribution](ATTRIBUTION.md) records source and license evidence, including gaps.
 
-[Research](research/) holds notes about agent engineering. [Data](data/) holds shared references used by some skills. [Plugin packaging](plugin/) is unfinished.
+[Research](research/) holds notes about agent engineering. [Data](data/) holds shared references used by some skills. [Plugin packaging](plugin/) holds the module registry for the composed rules; platform plugin manifests are not published yet.
 
 <!-- VERIFIED: Shared data references occur in collected Solana and DeFi skills. skills/spec-build/SKILL.md declares build; skills/tempo-request/SKILL.md declares tempo. -->
 

@@ -19,6 +19,22 @@ Do not edit `SKILLS.md`, `skills.sh.json`, or README count markers by hand. Run:
 python3 scripts/build-index.py
 ```
 
+Composed rules are generated too. See Module composition below.
+
+## Module composition
+
+Rules are composed from modules, not edited in one file.
+
+- Policy text lives in `plugin/modules/<id>/fragment.md`, next to its `module.json` manifest.
+- `build/AGENTS.md` and `build/CLAUDE.md` are generated. Do not edit them by hand.
+- After changing a fragment or a manifest, run:
+
+```bash
+python3 scripts/compose.py
+```
+
+`python3 scripts/compose.py --check` must exit 0 before committing. CI runs it and fails on a stale `build/`.
+
 ## Plugin work
 
 Keep plugin-only agents, commands, hooks, and manifests under `plugin/`. Skills remain in their ownership roots so source and packaging do not become mixed.

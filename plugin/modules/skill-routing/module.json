@@ -1,0 +1,16 @@
+{
+  "id": "skill-routing",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 60,
+  "requires": [
+    "index"
+  ],
+  "provides": [
+    "policy:skill-routing"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}
