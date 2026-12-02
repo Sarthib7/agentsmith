@@ -1,0 +1,16 @@
+{
+  "id": "docs-lookup",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 80,
+  "requires": [
+    "skill-routing"
+  ],
+  "provides": [
+    "policy:docs-lookup"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

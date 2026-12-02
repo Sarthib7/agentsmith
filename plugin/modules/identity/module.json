@@ -1,0 +1,17 @@
+{
+  "id": "identity",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 20,
+  "requires": [
+    "index"
+  ],
+  "provides": [
+    "policy:about",
+    "policy:communication"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}
