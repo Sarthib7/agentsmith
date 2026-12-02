@@ -112,6 +112,21 @@ class ComposeTests(unittest.TestCase):
         with self.assertRaisesRegex(compose.ManifestError, "end with a newline"):
             compose.validate(modules)
 
+    def test_install_writes_live_files_with_backups(self):
+        modules = compose.validate(compose.load_modules())
+        with tempfile.TemporaryDirectory() as directory:
+            home = pathlib.Path(directory)
+            live = home / "AGENTS.md"
+            live.write_text("old policy\n", encoding="utf-8")
+            written, backups = compose.install(modules, home=home, stamp="TEST")
+            self.assertEqual(live.read_text(encoding="utf-8"), compose.render(modules))
+            self.assertEqual(len(written), 2)
+            self.assertTrue((home / ".claude" / "CLAUDE.md").exists())
+            self.assertEqual(backups, [home / "AGENTS.md.bak.TEST"])
+            self.assertEqual(
+                backups[0].read_text(encoding="utf-8"), "old policy\n"
+            )
+
     def test_check_reports_missing_output(self):
         modules = compose.load_modules()
         with tempfile.TemporaryDirectory() as directory:

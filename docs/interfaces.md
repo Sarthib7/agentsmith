@@ -85,6 +85,10 @@ Each module lives at `plugin/modules/<id>/` and holds `module.json` plus `fragme
 
 `--check` exits 1 and names the stale files when an output differs from the current rendering. CI runs it on every push and pull request, then fails when `build/` changes without a matching module change.
 
+`--install` writes the claude rendering to `~/AGENTS.md` and `~/.claude/CLAUDE.md`. It copies each existing file to `<name>.bak.<YYYYMMDD-HHMMSS>` first. Harness entrypoints symlink to `~/AGENTS.md`, so writing the file keeps every entrypoint valid. `--install` cannot be combined with `--check` or `--out`.
+
+VERIFIED: `--install` wrote both live files and printed two backups. The live `~/AGENTS.md`, the live `~/.claude/CLAUDE.md`, and `build/AGENTS.md` all returned sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so the flip changed no text.
+
 VERIFIED: `build/AGENTS.md` and `build/CLAUDE.md` have sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, the same as the live `~/AGENTS.md`. Composing 10 modules returns 213 lines.
 
 ## Least confident decisions

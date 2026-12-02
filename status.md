@@ -250,3 +250,13 @@ VERIFIED: `plugin/modules/models/` holds the OMP role mapping and targets `omp`.
 VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 40 tests in 0.990s ... OK`. The new test compares every rendered `modelRoles` and `agentModelOverrides` entry with the live `~/omp-config/config.yml`; it reports a mismatch instead of a pass when a role differs.
 
 VERIFIED scope limit: `~/omp-config/config.yml` was not modified. The rendered block is a canonical record and a drift check, not an applied setting. Applying it is a separate, explicit step.
+
+## Live policy flip, 2026-12-02
+
+REPORTED: The user approved making modules the single source, with the composer writing the live policy file.
+
+VERIFIED: `python3 -B scripts/compose.py --install` printed `installed /Users/sarthiborkar/AGENTS.md, /Users/sarthiborkar/.claude/CLAUDE.md` and two backups, `~/AGENTS.md.bak.20261202-163050` and `~/.claude/CLAUDE.md.bak.20261202-163050`. The live `~/AGENTS.md`, the live `~/.claude/CLAUDE.md`, and `build/AGENTS.md` all returned sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so no rule sentence changed. `~/.agents/AGENTS.md` still symlinks to `~/AGENTS.md`.
+
+VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 41 tests in 0.493s ... OK`, including the new install test that checks the backup content.
+
+VERIFIED limit: this flip makes the module registry authoritative for new edits. An edit written directly to `~/AGENTS.md` now disappears on the next `--install`.

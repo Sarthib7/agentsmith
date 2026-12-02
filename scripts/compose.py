@@ -3,6 +3,7 @@
 
     python3 scripts/compose.py            write every target into build/
     python3 scripts/compose.py --check    exit 1 if a committed output is stale
+    python3 scripts/compose.py --install  write the live ~/AGENTS.md and ~/.claude/CLAUDE.md
     python3 scripts/compose.py --out DIR  write somewhere other than build/
 
 Each module under plugin/modules/<id>/ owns one module.json manifest and one
@@ -14,6 +15,7 @@ fragment whose targets include claude. omp reads model roles from one section
 of its config, so it receives only the fragments whose targets include omp.
 """
 
+import datetime
 import json
 import pathlib
 import sys
@@ -35,6 +37,10 @@ REQUIRED_KEYS = (
 
 # A target owns its output files. Each renderer keeps the same byte-exact rule.
 TARGET_FILES = {"claude": ("AGENTS.md", "CLAUDE.md"), "omp": ("omp-model-roles.yml",)}
+
+# The live paths that --install writes, relative to the home directory. The
+# harness entrypoints symlink to AGENTS.md, so writing the file keeps them valid.
+APPLY_FILES = {"claude": ("AGENTS.md", ".claude/CLAUDE.md")}
 
 
 class ManifestError(ValueError):
@@ -193,11 +199,41 @@ def stale_paths(modules, out_dir=DEFAULT_OUT, target="claude"):
     ]
 
 
+def install_paths(home=None):
+    """Return the live files that --install writes."""
+    home = pathlib.Path(home) if home is not None else pathlib.Path.home()
+    return [home / name for name in APPLY_FILES["claude"]]
+
+
+def install(modules, home=None, stamp=None):
+    """Write the claude rendering to the live files. Return (written, backups)."""
+    stamp = stamp or datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    text = render(modules, "claude")
+    written = []
+    backups = []
+    for path in install_paths(home):
+        if path.exists():
+            backup = path.with_name(f"{path.name}.bak.{stamp}")
+            backup.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+            backups.append(backup)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        written.append(path)
+    return written, backups
+
+
 def main(argv):
     args = list(argv)
     check_only = "--check" in args
     if check_only:
         args.remove("--check")
+
+    install_mode = "--install" in args
+    if install_mode:
+        args.remove("--install")
+        if check_only:
+            print("compose.py: --install and --check cannot be combined", file=sys.stderr)
+            return 2
 
     out_dir = DEFAULT_OUT
     if "--out" in args:
@@ -214,6 +250,16 @@ def main(argv):
 
     modules = validate(load_modules())
     targets = sorted(TARGET_FILES)
+
+    if install_mode:
+        if out_dir != DEFAULT_OUT:
+            print("compose.py: --install and --out cannot be combined", file=sys.stderr)
+            return 2
+        written, backups = install(modules)
+        print("installed " + ", ".join(str(path) for path in written))
+        for backup in backups:
+            print(f"  backup: {backup}")
+        return 0
 
     if check_only:
         stale = [

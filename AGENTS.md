@@ -35,6 +35,8 @@ python3 scripts/compose.py
 
 `python3 scripts/compose.py --check` must exit 0 before committing. CI runs it and fails on a stale `build/`.
 
+The live policy file is generated from the same modules. `python3 scripts/compose.py --install` writes `~/AGENTS.md` and `~/.claude/CLAUDE.md` after a timestamped backup. Run it only when the user asks.
+
 ## Plugin work
 
 Keep plugin-only agents, commands, hooks, and manifests under `plugin/`. Skills remain in their ownership roots so source and packaging do not become mixed.
