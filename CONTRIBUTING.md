@@ -77,6 +77,7 @@ Run:
 ```bash
 python3 -B scripts/build-index.py
 python3 -B scripts/build-site.py
+python3 -B scripts/lint-agent-text.py
 python3 -B -m unittest discover -s tests -v
 git diff --check
 ```

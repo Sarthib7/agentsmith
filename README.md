@@ -93,7 +93,7 @@ The skill bundles its workflow reference. Installation adds instructions, not ru
 
 Some skills need external tools, accounts, or files under `data/`. Read their prerequisites and [license notes](ATTRIBUTION.md) before installing. A separate skill installation may need those shared files too.
 
-Install by the declared skill name. `skills/spec-build/` declares `build`; `skills/tempo-request/` declares `tempo`.
+Install by the declared skill name; the directories whose names differ from it are enforced by `scripts/lint-agent-text.py`.
 
 ## Contribute or preview locally
 
