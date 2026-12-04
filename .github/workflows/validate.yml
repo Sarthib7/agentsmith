@@ -35,6 +35,9 @@ jobs:
       - name: Run tests
         run: python3 -B -m unittest discover -s tests -v
 
+      - name: Lint agent-facing text
+        run: python3 -B scripts/lint-agent-text.py
+
       - name: Build catalog
         run: python3 -B scripts/build-index.py
 
