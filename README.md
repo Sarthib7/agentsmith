@@ -37,11 +37,11 @@ The skills CLI installs task instructions. Configure the rules, workflows, and h
 The badges count skills in each catalog category.
 
 <!-- counts:start -->
-![skills](https://img.shields.io/badge/skills-148-1a1a1a?style=flat-square&labelColor=1a1a1a&color=FF51FF)
-![setup skills](https://img.shields.io/badge/setup%20skills-31-1a1a1a?style=flat-square)
-![coding](https://img.shields.io/badge/coding-78-1a1a1a?style=flat-square)
+![skills](https://img.shields.io/badge/skills-206-1a1a1a?style=flat-square&labelColor=1a1a1a&color=FF51FF)
+![setup skills](https://img.shields.io/badge/setup%20skills-58-1a1a1a?style=flat-square)
+![coding](https://img.shields.io/badge/coding-106-1a1a1a?style=flat-square)
 ![crypto](https://img.shields.io/badge/crypto-25-1a1a1a?style=flat-square)
-![writing](https://img.shields.io/badge/writing-6-1a1a1a?style=flat-square)
+![writing](https://img.shields.io/badge/writing-9-1a1a1a?style=flat-square)
 ![product](https://img.shields.io/badge/product-8-1a1a1a?style=flat-square)
 <!-- counts:end -->
 

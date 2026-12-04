@@ -31,6 +31,7 @@ These directories carry their own license file, which governs that directory:
 | `humanizer` | MIT, Copyright (c) 2025 Siqi Chen |
 | `openai-docs` | Apache 2.0 |
 | `skill-creator` | Apache 2.0 |
+| each imported `pstack` skill below | MIT, Copyright (c) 2026 Lauren Tan (copied `LICENSE` into each skill directory) |
 
 ## Other known sources
 
@@ -39,6 +40,7 @@ These directories carry their own license file, which governs that directory:
 | `pay` | `solana-foundation/pay`, recorded in the original `skills-lock.json` |
 | `using-superpowers` | Ships with the `superpowers` Claude Code plugin |
 | `harness-experiment` | Repository process adaptation inspired by [Google Research Harness2](https://github.com/google-research/harness2/tree/1cfe254e8d25b15f37048c3730134686abe60335), especially its pinned [selection.py](https://github.com/google-research/harness2/blob/1cfe254e8d25b15f37048c3730134686abe60335/harness2/core/selection.py) and [ledger.py](https://github.com/google-research/harness2/blob/1cfe254e8d25b15f37048c3730134686abe60335/harness2/core/ledger.py). Individual authorship is not verified. |
+| pstack collection (58 skills) | [cursor/plugins `pstack/`](https://github.com/cursor/plugins/tree/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack) by Lauren Tan (poteto), pinned commit `eae858f3b0c8f6feb1cc2b37095d13133261fc58`. Plugin metadata names the same author and MIT license. |
 
 The Harness2 files identify Apache License 2.0; the pinned tree's [LICENSE](https://github.com/google-research/harness2/blob/1cfe254e8d25b15f37048c3730134686abe60335/LICENSE) states the same. The [harness-experiment skill package](skills/harness-experiment/SKILL.md) is a separate repository process guide, not a Google-authored or published Harness2 skill; no Harness2 source code is copied.
 
@@ -71,6 +73,16 @@ VERIFIED correction: The hash comparison above records the initial copy. The fin
 - `apply-grant/SKILL.md` resolves its exporter from the installed skill directory and requires the user to select a transcript. Its telemetry sections were removed because they could send before consent and overwrite unrelated configuration.
 - `apply-grant/export-session.sh` copies only the selected file and refuses an existing output. Its fixture tests use disposable transcripts.
 - `impeccable/reference/extract.md`, `harden.md`, and `optimize.md` had five trailing spaces and one extra blank line removed. VERIFIED: `git diff --cached --check` identified those six lines during release staging.
+
+## pstack collection, 2026-12-04
+
+VERIFIED: Copied 58 skill directories from [cursor/plugins `pstack/skills`](https://github.com/cursor/plugins/tree/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack/skills) at commit `eae858f3b0c8f6feb1cc2b37095d13133261fc58`. Author credit: Lauren Tan (poteto). The upstream [`pstack/LICENSE`](https://github.com/cursor/plugins/blob/eae858f3b0c8f6feb1cc2b37095d13133261fc58/pstack/LICENSE) is MIT, Copyright (c) 2026 Lauren Tan; that file was copied into each imported skill directory. Local `git hash-object` for the shared LICENSE matches blob `6b5400237fdf6545be0b8fae370d6f2fcff8fb25`. Sample skill body check: `skills/unslop/SKILL.md` matches upstream blob `583fe48499c8f8f71bd2deef4228d1f0129c03c7`.
+
+VERIFIED: Declared-name collisions with existing collected skills blocked import of upstream `tdd` and `teach` without rewriting frontmatter. Those two remain upstream-only until a rename or replacement decision.
+
+Imported directories: `architect`, `arena`, `automate-me`, `benchmark-checklist`, `blast-radius`, `bro`, `correct`, `create-formal-verification-skill`, `create-verification-skill`, `figure-it-out`, `how`, `in-your-own-words`, `interrogate`, `ketchup`, `ketchup-video`, `maintain-formal-verification-skill`, `maintain-verification-skill`, `make-bot-ui`, `no-comments`, `no-prose`, `poteto-help`, `poteto-mode`, all 24 `principle-*` skills, `recall`, `reflect`, `reframe`, `setup-pstack`, `sharpen`, `show-me-your-work`, `statechart`, `swarm`, `technical-writing`, `typescript-best-practices`, `unslop`, `why`.
+
+REPORTED: `poteto/plugins` also carries a `pstack/` tree, but at the time of import it had fewer skills than `cursor/plugins/pstack` (34 vs 60). Upstream plugin metadata and the public standalone mirror both identify `cursor/plugins/pstack` as the publishing path for Lauren Tan's package.
 
 ## Anatomy workbench runtime, 2026-10-21
 
