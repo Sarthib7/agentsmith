@@ -1,6 +1,6 @@
 # Skill index
 
-148 skills across 5 catalog sections.
+206 skills across 5 catalog sections.
 Generated from `skills/*/SKILL.md` and `my-skills/*/SKILL.md`. Do not edit by hand.
 
 Install one by its declared name:
@@ -17,7 +17,7 @@ npx skills use Sarthib7/agentsmith@<name> --full-depth
 
 <a id="rules"></a>
 
-## Agent setup <sub>(31)</sub>
+## Agent setup <sub>(58)</sub>
 
 Response preferences, session control, and skill setup. Check each skill for its trigger.
 
@@ -80,9 +80,50 @@ Writing and maintaining skills themselves.
 | [`write-a-skill`](skills/write-a-skill/SKILL.md) | Create new agent skills with proper structure, progressive disclosure, and bundled resources. |
 | [`writing-for-agents`](skills/writing-for-agents/SKILL.md) | Writing documents for agents. |
 
+### pstack mode and help <sub>(3)</sub>
+
+Lauren Tan's poteto-mode entrypoint, setup, and help. Collected from cursor/plugins/pstack.
+
+| Skill | What it does |
+|---|---|
+| [`poteto-help`](skills/poteto-help/SKILL.md) | Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. |
+| [`poteto-mode`](skills/poteto-mode/SKILL.md) | poteto's agent style for concise, detailed responses, deliberate subagents, unslopped prose, simple code, and verified work. |
+| [`setup-pstack`](skills/setup-pstack/SKILL.md) | Configure which models pstack uses per role and at what reasoning budget. |
+
+### pstack principles <sub>(24)</sub>
+
+Named principles that poteto-mode cites. Collected from cursor/plugins/pstack.
+
+| Skill | What it does |
+|---|---|
+| [`principle-attack-the-premise`](skills/principle-attack-the-premise/SKILL.md) | Apply when two or more fixes that share one premise have failed the same gate. |
+| [`principle-boundary-discipline`](skills/principle-boundary-discipline/SKILL.md) | Apply when wiring validation, error handling, or framework adapters. |
+| [`principle-build-the-lever`](skills/principle-build-the-lever/SKILL.md) | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. |
+| [`principle-encode-lessons-in-structure`](skills/principle-encode-lessons-in-structure/SKILL.md) | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. |
+| [`principle-exhaust-the-design-space`](skills/principle-exhaust-the-design-space/SKILL.md) | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. |
+| [`principle-experience-first`](skills/principle-experience-first/SKILL.md) | Apply when product, UX, or feature-scope tradeoffs come up. |
+| [`principle-explain-the-number`](skills/principle-explain-the-number/SKILL.md) | Apply before you measure, and before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. |
+| [`principle-fix-root-causes`](skills/principle-fix-root-causes/SKILL.md) | Apply when debugging. |
+| [`principle-foundational-thinking`](skills/principle-foundational-thinking/SKILL.md) | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. |
+| [`principle-guard-the-context-window`](skills/principle-guard-the-context-window/SKILL.md) | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. |
+| [`principle-laziness-protocol`](skills/principle-laziness-protocol/SKILL.md) | Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. |
+| [`principle-make-operations-idempotent`](skills/principle-make-operations-idempotent/SKILL.md) | Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. |
+| [`principle-migrate-callers-then-delete-legacy-apis`](skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | Apply when introducing a new internal API while old callers still exist. |
+| [`principle-minimize-reader-load`](skills/principle-minimize-reader-load/SKILL.md) | Apply when reviewing or shaping code that's hard to trace. |
+| [`principle-model-the-domain`](skills/principle-model-the-domain/SKILL.md) | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
+| [`principle-never-block-on-the-human`](skills/principle-never-block-on-the-human/SKILL.md) | Apply when tempted to ask 'should I do X?' on reversible work. |
+| [`principle-outcome-oriented-execution`](skills/principle-outcome-oriented-execution/SKILL.md) | Apply during planned rewrites and migrations with explicit phase boundaries. |
+| [`principle-prove-it-works`](skills/principle-prove-it-works/SKILL.md) | Apply after completing a task, before declaring done. |
+| [`principle-redesign-from-first-principles`](skills/principle-redesign-from-first-principles/SKILL.md) | Apply when integrating a new requirement into an existing design. |
+| [`principle-separate-before-serializing-shared-state`](skills/principle-separate-before-serializing-shared-state/SKILL.md) | Apply when concurrent actors might write to the same file, branch, key, or state object. |
+| [`principle-sequence-verifiable-units`](skills/principle-sequence-verifiable-units/SKILL.md) | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. |
+| [`principle-subtract-before-you-add`](skills/principle-subtract-before-you-add/SKILL.md) | Apply when sequencing an addition, refactor, or rewrite. |
+| [`principle-test-behavior-not-implementation`](skills/principle-test-behavior-not-implementation/SKILL.md) | Apply when you write, change, or keep a test. |
+| [`principle-type-system-discipline`](skills/principle-type-system-discipline/SKILL.md) | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. |
+
 <a id="coding"></a>
 
-## Coding <sub>(78)</sub>
+## Coding <sub>(106)</sub>
 
 Writing, reviewing, and shipping code. Chain-agnostic.
 
@@ -123,15 +164,50 @@ Catching what you got wrong before someone else does, and proving fixes actually
 | [`review-and-iterate`](skills/review-and-iterate/SKILL.md) | Review Solana project code for quality, security, and production readiness. |
 | [`tdd`](skills/tdd/SKILL.md) | Test-driven development. |
 
-### Architecture and domain modeling <sub>(3)</sub>
+### Architecture and domain modeling <sub>(5)</sub>
 
 Design module interfaces and define the language used in a codebase.
 
 | Skill | What it does |
 |---|---|
+| [`architect`](skills/architect/SKILL.md) | Sketch types, signatures, and module structure before code, then stay in the loop while implementation fills in. |
 | [`codebase-design`](skills/codebase-design/SKILL.md) | Shared vocabulary for designing deep modules. |
 | [`domain-modeling`](skills/domain-modeling/SKILL.md) | Build and sharpen a project's domain model. |
 | [`setup-ts-deep-modules`](skills/setup-ts-deep-modules/SKILL.md) | Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. |
+| [`typescript-best-practices`](skills/typescript-best-practices/SKILL.md) | TypeScript best practices. |
+
+### pstack investigation and review <sub>(26)</sub>
+
+How/why probes, blast-radius, interrogation, and parallel review. Collected from cursor/plugins/pstack.
+
+| Skill | What it does |
+|---|---|
+| [`arena`](skills/arena/SKILL.md) | Spawn N parallel candidates at the same task, pick a base, graft the strongest parts of the losers into it. |
+| [`automate-me`](skills/automate-me/SKILL.md) | Use for \"automate me\", \"create/update/refresh my -mode skill\", \"turn/capture my preferences or working style into a skill\", or wanting agents to follow how the user works. |
+| [`benchmark-checklist`](skills/benchmark-checklist/SKILL.md) | Vet a perf measurement (limiter, tuning, limits, errors, repeatability, relevance, and whether the work happened) before you report or act on it. |
+| [`blast-radius`](skills/blast-radius/SKILL.md) | Find what a change could break somewhere else before it ships, beyond the diff, and prove the one fact it's safe because of by running real code instead of writing it up. |
+| [`bro`](skills/bro/SKILL.md) | Restate the last message in plain human language, with no jargon. |
+| [`correct`](skills/correct/SKILL.md) | Find the mistakes agents keep repeating in this repo and make each one impossible. |
+| [`create-formal-verification-skill`](skills/create-formal-verification-skill/SKILL.md) | Generate a project-local skill that formally verifies the code where a bug costs the most and tests reach the least, in any language, with whichever verification tool fits. |
+| [`create-verification-skill`](skills/create-verification-skill/SKILL.md) | Generate a project-local verification skill that drives your app the way a user does — any language, framework, or platform. |
+| [`figure-it-out`](skills/figure-it-out/SKILL.md) | Design an auditable playbook when no narrower one fits: a large migration, an ambitious multi-part change, or work a human reviews after stepping away. |
+| [`how`](skills/how/SKILL.md) | Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\",… |
+| [`in-your-own-words`](skills/in-your-own-words/SKILL.md) | Restate in your own words what you think the user's goals are and what problem they're trying to solve. |
+| [`interrogate`](skills/interrogate/SKILL.md) | Use for \"interrogate\", \"adversarial review\", \"multi-model review\", \"challenge this\", \"stress test this code\", \"find blind spots\", or \"tear this apart\". |
+| [`ketchup`](skills/ketchup/SKILL.md) | Catch the user up on what changed in this chat since their last message, in plain words and small visuals. |
+| [`ketchup-video`](skills/ketchup-video/SKILL.md) | Catch the user up like /ketchup, with a short subtitled video of slides for what happened and the waiting calls as text under it. |
+| [`maintain-formal-verification-skill`](skills/maintain-formal-verification-skill/SKILL.md) | Bring a project's formal verification back in line with the code after the code changes: find the commits that touched verified code, update the model, harness, or properties to… |
+| [`maintain-verification-skill`](skills/maintain-verification-skill/SKILL.md) | Periodic pass that keeps a project's verification skill and feature map honest: parallel source readers per feature, one live session driving every feature, at most one PR of… |
+| [`make-bot-ui`](skills/make-bot-ui/SKILL.md) | Use when building a custom UI (page, dashboard, buttons) that should wake a Grok Bot over a webhook, when the user must provide a webhook sender key, or when exposing that UI on… |
+| [`no-comments`](skills/no-comments/SKILL.md) | Spawn Comment Sicko, fix accepted findings, and offer encodings for claimed constraints. |
+| [`recall`](skills/recall/SKILL.md) | Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes, incidents), then hand back a tight current-state… |
+| [`reflect`](skills/reflect/SKILL.md) | Mine the active transcript for durable learnings and route each to a concrete edit on an existing skill. |
+| [`reframe`](skills/reframe/SKILL.md) | Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. |
+| [`sharpen`](skills/sharpen/SKILL.md) | Make a task deeper, not bigger, then rewrite the prompt. |
+| [`show-me-your-work`](skills/show-me-your-work/SKILL.md) | Keep a reviewable decision trail for long-running or unattended work: a TSV log with one row per decision (what, why, evidence, result). |
+| [`statechart`](skills/statechart/SKILL.md) | Check a TLA+ model with TLC or a Lean 4 proof and draw it as Mermaid. |
+| [`swarm`](skills/swarm/SKILL.md) | Fan out N parallel workers, drain them, and return one report. |
+| [`why`](skills/why/SKILL.md) | Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. |
 
 ### Planning and issue tracking <sub>(11)</sub>
 
@@ -295,7 +371,7 @@ Reading the market before committing to a build.
 
 <a id="writing"></a>
 
-## Writing <sub>(6)</sub>
+## Writing <sub>(9)</sub>
 
 Prose that ships, and stripping the AI tells out of it.
 
@@ -310,7 +386,7 @@ Turning fragments and notes into something publishable.
 | [`writing-fragments`](skills/writing-fragments/SKILL.md) | Writing, explore: mine raw fragments, no structure yet. |
 | [`writing-shape`](skills/writing-shape/SKILL.md) | Writing, exploit: shape raw material into an article, paragraph by paragraph. |
 
-### De-slopping <sub>(2)</sub>
+### De-slopping <sub>(5)</sub>
 
 The detector and the rewriter. Run on anything that ships.
 
@@ -318,6 +394,9 @@ The detector and the rewriter. Run on anything that ships.
 |---|---|
 | [`avoid-ai-writing`](skills/avoid-ai-writing/SKILL.md) | Audit and rewrite content to remove AI writing patterns ("AI-isms"). |
 | [`humanizer`](skills/humanizer/SKILL.md) | Remove signs of AI-generated writing from text. |
+| [`no-prose`](skills/no-prose/SKILL.md) | Audit unstructured agent-facing prose, replace enforceable rules with code, types, lints, and tests, and prune remaining text by blinded ablation. |
+| [`technical-writing`](skills/technical-writing/SKILL.md) | Layered technical-writing standard: Diátaxis structure, Google developer style sentences, STE instruction rules, Global English syntax. |
+| [`unslop`](skills/unslop/SKILL.md) | Cut AI tells from any writing. |
 
 <a id="product"></a>
 
