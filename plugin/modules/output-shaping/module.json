@@ -1,0 +1,16 @@
+{
+  "id": "output-shaping",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 40,
+  "requires": [
+    "identity"
+  ],
+  "provides": [
+    "policy:output-shaping"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

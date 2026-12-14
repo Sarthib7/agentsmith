@@ -90,6 +90,10 @@ REQUIRED = (
         "- Reference notes: ~/Desktop/learnings.md and ~/Desktop/learnings1.md. These are source notes, not active policy.",
         "- Reference notes are source material, not active policy. Load only when the user points to them.",
     ),
+    (
+        "- **Visual approval before coding.** Follow `~/.omp/agent/managed-skills/architecture-before-coding/SKILL.md` before every coding task.",
+        "- **Visual approval before coding.** Follow the local architecture-before-coding skill before every coding task.",
+    ),
 )
 
 # Applied wherever they appear. Absence is fine.

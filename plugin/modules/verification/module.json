@@ -1,0 +1,19 @@
+{
+  "id": "verification",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 90,
+  "requires": [
+    "index"
+  ],
+  "provides": [
+    "policy:provenance",
+    "policy:default-behaviors",
+    "policy:confirmation-gates",
+    "policy:git"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

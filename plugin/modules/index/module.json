@@ -1,0 +1,15 @@
+{
+  "id": "index",
+  "version": "1.0.0",
+  "kind": "index",
+  "order": 10,
+  "requires": [],
+  "provides": [
+    "policy:header",
+    "policy:index"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

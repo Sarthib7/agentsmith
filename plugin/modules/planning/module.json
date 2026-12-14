@@ -1,0 +1,17 @@
+{
+  "id": "planning",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 70,
+  "requires": [
+    "identity"
+  ],
+  "provides": [
+    "policy:ultra-gates",
+    "policy:ambition"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

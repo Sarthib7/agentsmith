@@ -100,3 +100,53 @@ VERIFIED packaging check: Skills CLI 1.7.0 preserved the package-local reference
 1. UNKNOWN: Other installer versions and targets may handle package-local references differently.
 2. UNKNOWN: Actual OMP discovery and compliance with these instructions are not established by the packaging check.
 3. UNKNOWN: Real-task benefits and total parent model costs remain unmeasured.
+
+## Module composition, 2026-12-02
+
+REPORTED: The user asked for a modular global setup, with every capability packaged as a plugin in the style of DeepSeek Harness, and asked to update the repository at the end.
+
+INFERRED decision: make `plugin/modules/<id>/` the source of truth and compose one rules file per harness, instead of editing a single 213 line file. A manifest makes order, requirements, and targets checkable. The smallest working version reuses the existing generator pattern: a script with a `--check` mode, tests under `tests/`, and a CI step.
+
+INFERRED decision: keep `~/AGENTS.md` as the live file until the harness targets exist. Two copies are guarded by a test that compares the composed output with the live file, so drift fails loudly.
+
+VERIFIED: composing the 10 modules returns 213 lines with sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, equal to the live `~/AGENTS.md`. `compose.py --check` exited 1 after a one line fragment change and 0 after restore. `validate()` rejects a duplicate order, a requires cycle, an unknown target, and a fragment without a trailing newline.
+
+## Module composition correction, 2026-12-14
+
+REPORTED: The user chose small composer fixes plus a broader upstream-informed roadmap.
+
+INFERRED decision: treat `requires` as a render dependency, not only as documentation. A required module must render before its dependent because fragments concatenate in ascending `order`.
+
+INFERRED decision: make the repository test suite hermetic. The committed outputs already pin the Claude rendering byte for byte. The OMP rendering now pins its role entries against `rules/omp-config.example.yml` instead of depending on one maintainer's live home directory. A separate manual live check can still compare the same generated keys with `~/omp-config/config.yml`.
+
+INFERRED decision: deduplicate install paths after symlink resolution. The Claude entrypoint on the maintainer machine symlinks to `~/AGENTS.md`; writing both logical paths was one write too many and produced a redundant backup.
+
+VERIFIED before repair: `python3 -B -m unittest discover -s tests -v` returned `Ran 43 tests` and `FAILED (failures=3)`. The failures were symlink duplicate installation, nine stale public OMP role entries, and the missing dependency-order validation.
+
+VERIFIED after repair: the same discovery command returned `Ran 43 tests` and `OK`. The generated OMP role comparison reported 16 keys and zero mismatches against both `rules/omp-config.example.yml` and the live `~/omp-config/config.yml`. This comparison covers only the composed role leaves, not provider credentials or machine-local settings.
+
+## Improvement roadmap shape, 2026-12-14
+
+REPORTED: The user chose four simultaneous outcomes: measured quality, better routing, installable packaging, and safer shipping. The user also chose a neutral core plus harness adapters, and selective upstream ports rather than wholesale copies.
+
+INFERRED decision: keep the roadmap sequential instead of building one large framework. Strip imported telemetry first, then make invocation metadata consistent, then validate OMP model selectors. Packaging, routing, measurement, release safety, and selective ports build on those contracts.
+
+INFERRED decision: do not port broad upstream catalogs. Agentsmith already covers much of the generic lifecycle through `spec`, `build`, `check`, `backprop`, `diagnose`, `tdd`, `prove-it`, `review`, `deterministic-code-review`, `implement`, `wayfinder`, and `git-worktree-runner`. Plan 008 selects only visible gaps: `blast-radius`, `correct`, `receiving-code-review`, `test-audit`, and a hook-verified edit freeze.
+
+VERIFIED: `plans/README.md` links eight execution plans. The upstream evidence table names the inspected revisions for cursor/plugins pstack, gstack, agent-skills, mattpocock/skills, and superpowers. All five license files begin with `MIT License`; attribution remains required for substantial adaptation.
+
+## Imported telemetry removal, 2026-12-14
+
+REPORTED: The user approved architecture proposal `agentsmith-plan-001-r2` and asked for a pull request.
+
+INFERRED decision: delete the repeated telemetry preamble, consent prompt, and terminal run-last section as whole sections. Deleting only marker lines would leave dead variables, partial shell blocks, and consent prose for removed machinery. The structural edit is narrower than a workflow rewrite because it preserves frontmatter, attribution, navigation links, operational instructions, and unrelated `.superstack` project-context use.
+
+VERIFIED correction: the first scanner design treated every `curl -s -X POST` line as forbidden. That design was wrong because `skills/colosseum-copilot/SKILL.md` contains operational Colosseum API examples. The shipped scanner treats `curl -s -X POST` as forbidden only when the same line also contains `telemetry:track`. The exact markers `telemetry:track`, `~/.superstack/telemetry.jsonl`, and `convexUrl` remain forbidden by themselves.
+
+REQUIRED boundary: this is catalog hygiene, not runtime enforcement. It does not prove what an already-running harness cached, does not sandbox agent shell commands, and does not replace the measured-quality work planned later.
+
+### Least confident decisions
+
+1. UNKNOWN: exact-string scanning cannot detect obfuscated telemetry or equivalent behavior written with different commands.
+2. UNKNOWN: already-running harness sessions may retain the removed instructions in memory until restarted.
+3. INFERRED: removing the telemetry consent prompt is safe because it only governed removed telemetry. No user workflow dependency on that pause is established.

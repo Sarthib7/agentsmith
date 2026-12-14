@@ -60,7 +60,7 @@ Selected Claude Code settings. Local hooks and approval overrides are omitted. C
 
 ## `omp-config.example.yml`
 
-Snapshot of [`~/.omp/agent/config.yml`](omp-config.example.yml), the Oh My Pi harness config. It records the `modelRoles` mapping, `task.agentModelOverrides` (which model runs task subagents and which reviews), the work style (one-at-a-time steering, fresh agents, sharpshooter memory, autolearn) and the shared advisor limits. Theme, status line, credentials and local permissions are left out. [`workflows/orchestration.md`](../workflows/orchestration.md) explains how those roles get used.
+Snapshot of the maintainer backing file [`~/omp-config/config.yml`](omp-config.example.yml). OMP reads it through `~/.omp/agent/config.yml`, which is a symlink to that backing file in this setup. On a default OMP install, edit `~/.omp/agent/config.yml` directly. The snapshot records the `modelRoles` mapping, `task.agentModelOverrides` (which model runs task subagents and which reviews), the work style (one-at-a-time steering, fresh agents, sharpshooter memory, autolearn) and the shared advisor limits. Theme, status line, credentials and local permissions are left out. [`workflows/orchestration.md`](../workflows/orchestration.md) explains how those roles get used.
 
 ## `omp-advisors.example.yml`
 

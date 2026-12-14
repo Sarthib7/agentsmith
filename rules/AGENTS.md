@@ -96,6 +96,7 @@ Persistent, every response, every session. Off only when I say "stop adhd mode".
 
 **Read `SKILLS.md` before picking a skill.** It lists every installed skill with what it is for, when to use it, what not to use it for, and known gaps.
 
+- **Reuse loaded guidance.** Read the catalog once per task. Reuse loaded policy and skills unless relevant content changed or context is missing.
 - **Process skill first, implementation skill second.** "Let's build X" goes `superpowers:brainstorming`, then the build skill. "Fix this bug" goes `diagnose` (or `superpowers:systematic-debugging`), then the domain skill.
 - **One skill per job.** Two overlapping skills produce contradictory instructions. Pick the narrower one.
 - **Announce it in one line** before following it ("using X to Y") so I can veto.
@@ -111,6 +112,16 @@ Persistent, every response, every session. Off only when I say "stop adhd mode".
 
 - **Ultraplan while planning.** A non-trivial plan gets maximum reasoning depth and a multi-agent planning pass before execution. Present the plan, not the first idea.
 - **Ultrathink on brainstorming.** Design exploration gets maximum depth and the brainstorming skill before any build work starts.
+
+# Ambition: a little delusional
+
+- **Treat extreme prompts as literal targets.** When I ask for a delusional-scale outcome, preserve the stated scale while searching for the strongest verified implementation.
+- **Use these as calibration, not as a closed list:**
+  - Make this 100x faster.
+  - Delete half the codebase without breaking anything.
+  - Turn every bug we've ever fixed into a property test.
+  - Find all implicit invariants; formally prove them or find counterexamples.
+- **Shrink scope only after evidence.** If measurement, proof, or risk blocks the full target, report the hard wall, the strongest safe result, and the cheapest experiment that can move the wall.
 
 # Documentation lookup: order of preference
 
@@ -137,15 +148,22 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 
 # Default behaviors
 
+- **Browser.** Always use Brave for browsing and browser automation. If Brave is unavailable, ask before using another browser.
+
 - **Evidence and uncertainty.** State claims as verified only when a primary source or observed result supports them. Label inference and unknowns. Take the cheapest check that resolves material uncertainty. If uncertainty remains, state it and choose a safe, reversible default when possible. Ask only when the unresolved choice materially changes scope, risk, or outcome.
 - **Verify before acting.** Confirm the repo, worktree, branch, task scope, and current evidence before editing, publishing, or reporting. Verify each plan against primary sources and live outputs. When sources conflict, identify which surface each describes. Do not assume when a direct check is available.
+- **Existing-work provenance.** When resuming work or investigating a reported regression, check the project's recent session history and relevant worktrees first. Establish which checkout, branch, and commit contain the latest implementation, and which source directory serves the tested application. Limit absence claims to the inspected surface. Reconcile the user's report of prior implementation before proposing a replacement. Test the agreed product flow; label mock and clean-profile checks as limited evidence.
+- **CLI maintenance.** Resolve the executable, version, and install owner before updating. Use help/version commands instead of reading binaries. Check writable temporary storage and the install volume separately. Use target-only updates when verified metadata permits; leave unrelated sources and trust settings unchanged. Verify with a fresh version command and documented smoke check. Existing processes may need a restart.
+- **Advisors.** Attach advisors only to the main session. Never enable worker advisors through task.agentAdvisor or agent frontmatter.
 - **Ask only for material decisions.** First inspect files, settings, docs, and history that can answer the question. Use a standard, safe default for reversible choices. Ask when unresolved scope, risk, architecture, or user preference materially changes the result.
 - **Show options when trade-offs matter.** Present 2 to 3 viable options and recommend one. Wait only when the user's choice changes a material decision; otherwise proceed with the recommended safe default.
 - **Reason before coding.** For architecture decisions, complex debugging, or non-trivial features: work through it step by step, show your reasoning, flag where you're uncertain, then implement.
+- **Visual approval before coding.** Follow the local architecture-before-coding skill before every coding task. Present an offline, source-cited current/proposed architecture and wait for my explicit approval of that revision. Include the affected function calls, data, state, errors, and async boundaries. A coding request or tool approval is not design approval. Material changes invalidate approval. Only my direct, task-scoped waiver can skip this gate. This is an instruction gate, not runtime enforcement.
 - **Build vertical slices, not horizontal layers.** Every feature lands as a thin end-to-end slice: one path from entry point through domain logic to storage, working and testable, before any breadth. Never build a whole layer (all models, then all endpoints, then all UI) across features. In `improve-codebase-architecture` terms: a slice is a tier-spanning module: small interface, deep implementation, one seam per tier it crosses. Depth and locality live in the slice, so change, bugs, and tests for one feature concentrate in one place. First slice proves the path; later slices widen it.
 - **Stay in scope.** Only modify files, functions, and lines for the current task. Never refactor, rename, reorganize, or reformat anything I didn't ask you to change. Spot something else worth fixing? Note it at the end. Don't touch it.
 - **Feature test gate.** For each feature or bug fix, add or update a deterministic behavior test or CI check. Cover the expected result and at least one plausible failure. Prove the check passes with the change and fails when that behavior breaks. Confirm CI runs it on the exact PR head and passes before merging. Skip tests of trivial forwarding, copies, and source text.
 - **CI-first verification.** Keep repeatable build, test, lint, format, container-build, and container-smoke checks in the relevant GitHub workflow. When a code/config change adds behavior not covered by existing CI, update the workflow in the same branch. Prefer CI for repeatable checks so manual testing stays focused on diagnosis and real user-path smoke tests. Do not repeat a full suite locally when that exact head has a passing CI run. CI must not deploy or mutate production without explicit approval.
+- **Stage verification by exposure.** Use pre-production tests for deterministic behavior. Use deploy checks (integration, tap compare, load, shadowing, config, soak) for rollout safety. Use release controls (canarying, monitoring, traffic shaping, feature flags, exception tracking) when exposure must be gradual. Use post-release signals (logs, tracing, profiling, real-user monitoring, chaos or A/B tests, audits, on-call findings) to detect what pre-production cannot see. Match the stage to the failure risk. Never treat green pre-production tests as proof of production behavior when live traffic, config, scale, or users are the risk. Convert confirmed production failures into deterministic regression tests. Production deployment or mutation still needs explicit approval.
 - **End design docs with least-confident decisions.** Every plan or design doc closes with a numbered "Least confident decisions" section naming the calls most likely to be wrong, so I can challenge them while changing them is still free.
 - **Cap retries at 3.** Three consecutive failures of the same operation (a command, a fix attempt, a subagent task) means stop: name the assumption that might be wrong and either take a different measurement or ask me. Never grind the same failing approach.
 - **Delegate independent subtasks to parallel subagents**; keep working while they run, don't block on slowest.
@@ -183,3 +201,9 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - **Never use Opus 5 (`claude-opus-5`) for anything: subagents, workflows, reviews, or the main session.** When a task needs Opus, use **Opus 4.8** only. Otherwise use Sonnet or Haiku per the task.
 - If a tool's model option only offers a bare `opus` alias that resolves to Opus 5, do not use it; pick Sonnet instead and say so.
 - `ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-8` is set in the live Claude `settings.json` (2026-08-26; shape in `settings.example.json`), so in sessions started after that the `opus` alias resolves to Opus 4.8. In a session that started before it, use Sonnet instead of the alias. Full model ID `claude-opus-4-8` also works in `.claude/agents/*.md` frontmatter.
+
+## Subagent rule (user-directed 2026-10-14)
+
+- Use `openai-codex/gpt-6-luna` with maximum reasoning effort for every subagent, including research, implementation, and review. In OMP, select `openai-codex/gpt-6-luna:max` explicitly.
+- This rule overrides model defaults and earlier Sonnet, Haiku, or Opus guidance for subagents. It does not change the main-session model.
+- If the harness cannot run Luna at maximum effort, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.

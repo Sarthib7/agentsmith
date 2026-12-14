@@ -1,0 +1,18 @@
+{
+  "id": "code-quality",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 30,
+  "requires": [
+    "identity"
+  ],
+  "provides": [
+    "policy:caveman",
+    "policy:ponytail",
+    "policy:writing"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

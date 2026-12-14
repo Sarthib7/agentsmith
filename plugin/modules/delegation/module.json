@@ -1,0 +1,18 @@
+{
+  "id": "delegation",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 100,
+  "requires": [
+    "verification"
+  ],
+  "provides": [
+    "policy:workflows",
+    "policy:models",
+    "policy:subagents"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}
