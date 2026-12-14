@@ -299,3 +299,19 @@ VERIFIED final checks: `python3 -B scripts/compose.py --check` returned `up to d
 VERIFIED CI shape checks: `node site/anatomy/build.mjs --audit` and `node site/anatomy/build.mjs --light --audit` each exited 0 after repeated `audit passed` reports. Path-limited diff checks for the two Anatomy outputs, catalog outputs, README, and composed build files each exited 0.
 
 VERIFIED scope limit: this checkpoint removes instruction text only. It does not enforce runtime behavior, change live policy files, edit OMP configuration, remove `.superstack` project-context use, or modify credentials. At this checkpoint the branch had not been pushed and no pull request had been opened.
+
+## Main merge and README restructuring checkpoint, 2026-12-14
+
+REPORTED: The user approved merging the stacked pull requests and asked for a professional README restructure.
+
+VERIFIED merged state: [PR #17](https://github.com/Sarthib7/agentsmith/pull/17) merged into `feat/module-composer-v2` at `2026-12-14T15:56:10Z` with merge commit `39319471985ce2ab55e6c3f79a6428d110837782`. [PR #14](https://github.com/Sarthib7/agentsmith/pull/14) merged into `main` at `2026-12-14T16:12:05Z` with merge commit `f2e62a901bf8a16b616cd8d15ef87f3c4b9a8493`. Main validation run `49331606365` and Pages run `49331606496` each completed with `success` for exact head `f2e62a901bf8a16b616cd8d15ef87f3c4b9a8493`.
+
+VERIFIED live Pages check: the live homepage returned HTTP 200 with 14,691 bytes and sha256 `fee1300b883996c7a75458175416e61a1ed58be08bacfa428a867907cd036b22`. The live catalog returned HTTP 200 with 192,880 bytes and sha256 `37b64b3169750166a6e98a44325afc66434158f95ee65edd2df5d9383ca0d45a`. Both exactly matched the locally generated `_site` files. This comparison covers those two pages only, not every deployed asset.
+
+VERIFIED README shape: `README.md` now opens with the project scope, summarizes six areas, separates adaptation, skill installation, repository structure, verification, and contribution. The generated count block stayed byte-for-byte unchanged and matched `HEAD` with sha256 `fbdf935bb59405f970ffa1ae62a46d6dd36f146122f43540da7eea633557149f`. The README now links the improvement roadmap and states that no top-level license file is currently published.
+
+VERIFIED writing checks: the local AI-writing detector returned score `1`, label `Minimal AI signals`, and one low-severity `low-ttr` issue: `Vocabulary diversity 37.1% (352 unique / 950 tokens)`. The detector does not measure factual accuracy or professional tone. Custom local link and fragment checks reported `none`. An em dash and en dash scan returned count `0`. These checks do not fetch external links.
+
+VERIFIED final checks: `node --test site/architecture-viewer.test.mjs site/anatomy/model.test.mjs` returned `tests 9` and `pass 9`. Both Anatomy audit commands exited 0 after repeated `audit passed` reports. `python3 -B -m unittest discover -s tests -v` returned `Ran 47 tests in 259.833s` and `OK`. `python3 -B scripts/compose.py --check` returned `up to date` for `build/AGENTS.md`, `build/CLAUDE.md`, and `build/omp-model-roles.yml`. `python3 -B rules/sync.py --check` returned `up to date: AGENTS.md`. `python3 -B scripts/build-index.py` returned `OK 148 skills total; 8 verified as mine`. `python3 -B scripts/build-site.py` returned `OK website: six pages, 2 Anatomy views, and 148 skills in _site/`. The README count-block comparison printed `README count block unchanged`. `git diff --check` printed no output.
+
+VERIFIED scope limit: the intended branch changes are `README.md` and this status record. No live policy file, OMP configuration, roadmap status, license file, skill text, generated catalog output, or site source changed. The roadmap still labels plan 001 as TODO even though its implementation is merged. At this checkpoint the README branch had not been committed or pushed.

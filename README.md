@@ -1,41 +1,40 @@
 # Agentsmith
 
-My setup for agentic engineering: rules, workflows, harness configuration, and skills.
+Rules, workflows, harness configuration, and reusable skills for agentic engineering.
 
-<!-- VERIFIED: rules/README.md and workflows/orchestration.md name OMP as the primary harness. rules/omp-config.example.yml records its model roles. -->
+Agentsmith is a personal reference setup for operating coding agents. It keeps approval gates, shared-work procedures, harness configuration, and task skills in one public repository. Oh My Pi (OMP) is the primary harness. Use it as source material for your own setup. The repository does not install or operate the full setup for you.
 
-Oh My Pi (`omp`) is my primary harness. This repository records how I configure it and coordinate agents.
+**[Read the setup guide](https://sarthib7.github.io/agentsmith/)** · [Search the skill catalog](https://sarthib7.github.io/agentsmith/skills.html) · [Contribute](CONTRIBUTING.md)
 
-**[Read the setup guide](https://sarthib7.github.io/agentsmith/)** · [Search skills](https://sarthib7.github.io/agentsmith/skills.html) · [Contribute](CONTRIBUTING.md)
+## What is included
 
-## Explore the setup
+<!-- VERIFIED: rules/README.md, docs/interfaces.md, workflows/orchestration.md, rules/omp-config.example.yml, SKILLS.md, and plans/README.md define these areas. -->
 
-<!-- VERIFIED: The linked rules, workflows, configuration example, module registry, and skill catalog define these parts. The composer joins 10 module fragments into one rules file. -->
-
-| Part | What it does | Start here |
+| Area | Purpose | Start here |
 |---|---|---|
-| Rules | Govern how agents work and when they need approval. | [Rules guide](rules/README.md), [rules snapshot](rules/AGENTS.md) |
-| Composition | Joins module fragments into one rules file per harness. | [Module registry](plugin/modules/), [compose contract](docs/interfaces.md) |
-| Workflows | Coordinate agents, compare task-local harness changes, and record decisions. | [Agent orchestration](workflows/orchestration.md), [repository protocol](workflows/agentic-engineering.md), [harness experiment](workflows/harness-experiment.md) |
-| OMP harness | Runs sessions and tool tasks with assigned model roles. | [OMP config example](rules/omp-config.example.yml), [operating workflow](workflows/orchestration.md) |
-| Skills | Provide instructions for specific tasks. | [Searchable catalog](https://sarthib7.github.io/agentsmith/skills.html), [GitHub index](SKILLS.md) |
+| Rules | Personal context, communication rules, confirmation gates, and written-record standards. | [Rules guide](rules/README.md), [rules snapshot](rules/AGENTS.md) |
+| Module composition | Builds harness-specific rule outputs from 11 modules. | [Module registry](plugin/modules/), [composition contract](docs/interfaces.md#rule-composition) |
+| Workflows | Ownership, handoffs, verification, multi-agent coordination, and bounded harness experiments. | [Repository protocol](workflows/agentic-engineering.md), [orchestration workflow](workflows/orchestration.md), [harness experiments](workflows/harness-experiment.md) |
+| Harness configuration | OMP model roles, advisor examples, agent profiles, and a Claude Code settings example. | [OMP config example](rules/omp-config.example.yml), [Claude settings example](rules/settings.example.json) |
+| Skills | Task instructions across agent setup, coding, crypto, writing, and product categories. | [Searchable catalog](https://sarthib7.github.io/agentsmith/skills.html), [GitHub index](SKILLS.md) |
+| Improvement roadmap | Sequenced plans for quality measurement, routing, packaging, and safer shipping. | [Roadmap](plans/README.md) |
 
 ## Adapt the setup
 
-<!-- VERIFIED: rules/README.md documents personal calibration and config snapshots. workflows/orchestration.md defines file ownership and task briefs. -->
+<!-- VERIFIED: rules/README.md documents personal calibration. rules/omp-config.example.yml records modelRoles and task.agentModelOverrides. workflows/agentic-engineering.md defines shared-outcome coordination. -->
 
-1. Read the [rules guide](rules/README.md). Adapt the personal background, response preferences, and approval rules to your work.
-2. Review the [OMP config](rules/omp-config.example.yml). Adapt `modelRoles` and `task.agentModelOverrides` to your available models.
-3. Read the [orchestration workflow](workflows/orchestration.md). Use the [repository protocol](workflows/agentic-engineering.md) when several agents share an outcome.
-4. Choose one skill for a real task. Read its instructions and dependencies before installing it.
+1. Read the [rules guide](rules/README.md). Adapt the personal context, response preferences, and approval gates before copying policy text.
+2. Review the [OMP config example](rules/omp-config.example.yml). Adapt `modelRoles` and `task.agentModelOverrides` to your available models.
+3. Read the [repository protocol](workflows/agentic-engineering.md) before multiple agents share one outcome. Use the [orchestration workflow](workflows/orchestration.md) for typed subagent work.
+4. Choose one skill for a real task. Read its instructions, dependencies, source, and license notes before installing it.
 
-The OMP file is a configuration snapshot. The workflow explains how its model roles are used. [Claude Code settings](rules/settings.example.json) are another configuration example.
+The OMP file is a configuration snapshot. The workflow explains how its model roles are used. [Claude Code settings](rules/settings.example.json) are a separate configuration example.
 
-## Find and install skills
+## Use the skill catalog
 
-The skills CLI installs task instructions. Configure the rules, workflows, and harness separately through the guides above.
+Installing a skill adds task instructions only. Configure rules, workflows, and harness settings separately through the guides above.
 
-The badges count skills in each catalog category.
+The badge block is generated by `scripts/build-index.py`. Do not edit it by hand.
 
 <!-- counts:start -->
 ![skills](https://img.shields.io/badge/skills-148-1a1a1a?style=flat-square&labelColor=1a1a1a&color=FF51FF)
@@ -46,7 +45,7 @@ The badges count skills in each catalog category.
 ![product](https://img.shields.io/badge/product-8-1a1a1a?style=flat-square)
 <!-- counts:end -->
 
-Browse skill categories: [Coding](SKILLS.md#coding) · [Crypto](SKILLS.md#crypto) · [Writing](SKILLS.md#writing) · [Product](SKILLS.md#product) · [Response and session skills](SKILLS.md#rules).
+Browse skill categories: [Coding](SKILLS.md#coding) · [Crypto](SKILLS.md#crypto) · [Writing](SKILLS.md#writing) · [Product](SKILLS.md#product) · [Agent setup](SKILLS.md#rules).
 
 Choose skills interactively:
 
@@ -70,42 +69,52 @@ npx skills add Sarthib7/agentsmith --full-depth --list
 
 The [skills CLI](https://github.com/vercel-labs/skills) supports Claude Code, Codex, Cursor, and other coding agents. Add `-g` for a global installation or `--agent codex` to select an agent. `--full-depth` includes both skill folders.
 
-## Run a bounded harness experiment
+Some skills need external tools, accounts, or files under `data/`. Read their prerequisites and [license notes](ATTRIBUTION.md) before installing. Install by the declared skill name when it differs from the directory name. For example, `skills/spec-build/` declares `build`.
 
-Use [harness-experiment](workflows/harness-experiment.md) when you explicitly want to compare one task-local instruction change with the current baseline. Read the workflow and agree on the checks and total budget before either run.
+## Repository structure
 
-```bash
-npx skills add Sarthib7/agentsmith --full-depth --skill harness-experiment
-```
+<!-- VERIFIED: The listed directories exist in this repository. AGENTS.md and CONTRIBUTING.md describe generated outputs and ownership roots. -->
 
-Then ask your agent: “Use harness-experiment on this public fixture. Propose the frozen inputs, acceptance checks, and total budget first.”
+| Path | Contents |
+|---|---|
+| `rules/` | Rules guide, generated policy snapshot, and harness configuration examples |
+| `plugin/modules/` | Module manifests and policy fragments for rule composition |
+| `build/` | Generated composed outputs; do not edit by hand |
+| `workflows/` | Coordination, orchestration, and bounded experiment procedures |
+| `skills/` | Collected task skills |
+| `my-skills/` | Skills with verified `sarthib7` authorship |
+| `plans/` | Improvement roadmap and execution plans |
+| `docs/` | Architecture, interfaces, decisions, and handoff records |
+| `site/` | Source for the public setup guide and skill catalog |
+| `scripts/` | Catalog, site, and rule-composition builders |
+| `tests/` | Regression tests for the catalog, site, composer, and skill hygiene |
+| `research/`, `data/` | Reference notes and shared data used by some skills |
 
-The skill bundles its workflow reference. Installation adds instructions, not runtime enforcement or changes to global rules. The comparison can keep the baseline or end as inconclusive. Durable policy changes need your approval.
+## Verify changes
 
-<!-- VERIFIED: Ownership roots and source gaps are recorded in ATTRIBUTION.md. plugin/README.md describes unfinished packaging. Inspected research/ and data/ contain notes and reference material. -->
+<!-- VERIFIED: .github/workflows/validate.yml runs the Python tests, compose check, catalog build, site build, generated-file diff, and whitespace check. rules/sync.py --check is an additional local drift check. -->
 
-## Source and supporting files
-
-[Collected skills](skills/) contain procedures gathered for my setup. [My skills](my-skills/) contain skills attributed to `sarthib7`. [Attribution](ATTRIBUTION.md) records source and license evidence, including gaps.
-
-[Research](research/) holds notes about agent engineering. [Data](data/) holds shared references used by some skills. [Plugin packaging](plugin/) holds the module registry for the composed rules; platform plugin manifests are not published yet.
-
-<!-- VERIFIED: Shared data references occur in collected Solana and DeFi skills. skills/spec-build/SKILL.md declares build; skills/tempo-request/SKILL.md declares tempo. -->
-
-Some skills need external tools, accounts, or files under `data/`. Read their prerequisites and [license notes](ATTRIBUTION.md) before installing. A separate skill installation may need those shared files too.
-
-Install by the declared skill name. `skills/spec-build/` declares `build`; `skills/tempo-request/` declares `tempo`.
-
-## Contribute or preview locally
-
-<!-- VERIFIED: scripts/build-index.py and scripts/build-site.py implement the build commands. CONTRIBUTING.md records source ownership and preview checks. -->
-
-Read [CONTRIBUTING.md](CONTRIBUTING.md) to propose changes to rules, workflows, harness examples, or skills.
+Run the relevant checks before committing:
 
 ```bash
+python3 -B scripts/compose.py --check
+python3 -B rules/sync.py --check
 python3 -B scripts/build-index.py
 python3 -B scripts/build-site.py
+python3 -B -m unittest discover -s tests -v
+git diff --check
+```
+
+Preview the public site locally:
+
+```bash
 python3 -m http.server 8000 --directory _site
 ```
 
 Open the [setup guide](http://localhost:8000/) or the [skill catalog](http://localhost:8000/skills.html). Edit `site/` to change the website, then rebuild it.
+
+## Contributing and attribution
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. Keep each change scoped to rules, workflows, harness examples, skills, documentation, or the website.
+
+[ATTRIBUTION.md](ATTRIBUTION.md) records source and license evidence for collected material, including known gaps. The repository does not currently publish a top-level license file.
