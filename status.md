@@ -281,3 +281,21 @@ VERIFIED final checks: `python3 -B scripts/compose.py --check` returned `up to d
 VERIFIED roadmap artifacts: `plans/README.md` and eight execution plans exist. Plan 001 covers imported telemetry removal. Plan 002 covers invocation metadata. Plan 003 covers OMP selector validation and reasoning budgets. Plan 004 covers neutral core packaging. Plan 005 covers lifecycle routing and worker contracts. Plan 006 covers measured skill quality. Plan 007 covers shipping evidence and destructive commands. Plan 008 covers selective upstream ports, including `blast-radius`, `correct`, `receiving-code-review`, `test-audit`, and a hook-verified edit freeze.
 
 VERIFIED scope limit: `python3 scripts/compose.py --install` was not run in this checkpoint. Before the checkpoint was committed, no live policy file, live OMP config, plugin installation, hook installation, push, PR, publish, or external comment occurred. The work was still uncommitted at that point.
+
+## Imported telemetry removal checkpoint, 2026-12-14
+
+REPORTED: The user approved architecture proposal `agentsmith-plan-001-r2` and asked for a pull request.
+
+VERIFIED before removal: `python3 -B -m unittest discover -s tests -p 'test_skill_hygiene.py' -v` returned `Ran 3 tests` and `FAILED (failures=1)`. The failing catalog test reported 26 files with `telemetry:track`, `curl -s -X POST`, `~/.superstack/telemetry.jsonl`, and `convexUrl`. The negative-control fixture passed.
+
+VERIFIED removal shape: the structural edit wrote 26 collected `skills/*/SKILL.md` files. `git diff --numstat` reported 26 files, 0 additions, and 1711 deletions. Twenty-five files lost 66 lines each; `skills/navigate-skills/SKILL.md` lost 61 lines. No skill file received replacement prose.
+
+VERIFIED scanner correction: a bare `curl -s -X POST` is not telemetry evidence. `skills/colosseum-copilot/SKILL.md` uses that command for operational Colosseum API calls at lines 95, 104, and 133. The hygiene test treats `curl -s -X POST` as forbidden only when the same line also contains `telemetry:track`.
+
+VERIFIED residual scan: a Python scan read 148 `SKILL.md` files across `skills/` and `my-skills/`. It reported `telemetry marker hits 0` for `telemetry:track`, `~/.superstack/telemetry.jsonl`, `convexUrl`, `_TEL_`, `.telemetry-prompted`, and `telemetryTier`. It reported exactly three remaining `curl -s -X POST` lines, all operational Colosseum API examples. This exact-string scan cannot detect obfuscated telemetry.
+
+VERIFIED final checks: `python3 -B scripts/compose.py --check` returned `up to date` for `build/AGENTS.md`, `build/CLAUDE.md`, and `build/omp-model-roles.yml`. `python3 -B rules/sync.py --check` returned `up to date: AGENTS.md`. `python3 -B scripts/build-index.py` returned `OK 148 skills total; 8 verified as mine`. `python3 -B scripts/build-site.py` returned `OK website: six pages, 2 Anatomy views, and 148 skills in _site/`. `python3 -B -m unittest discover -s tests -v` returned `Ran 47 tests in 69.195s` and `OK`. `node --test site/anatomy/model.test.mjs site/architecture-viewer.test.mjs` returned `tests 9` and `pass 9`. The `0 skills` lines after the Python summary came from isolated fixtures, not the real catalog.
+
+VERIFIED CI shape checks: `node site/anatomy/build.mjs --audit` and `node site/anatomy/build.mjs --light --audit` each exited 0 after repeated `audit passed` reports. Path-limited diff checks for the two Anatomy outputs, catalog outputs, README, and composed build files each exited 0.
+
+VERIFIED scope limit: this checkpoint removes instruction text only. It does not enforce runtime behavior, change live policy files, edit OMP configuration, remove `.superstack` project-context use, or modify credentials. At this checkpoint the branch had not been pushed and no pull request had been opened.
