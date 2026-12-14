@@ -134,3 +134,19 @@ INFERRED decision: keep the roadmap sequential instead of building one large fra
 INFERRED decision: do not port broad upstream catalogs. Agentsmith already covers much of the generic lifecycle through `spec`, `build`, `check`, `backprop`, `diagnose`, `tdd`, `prove-it`, `review`, `deterministic-code-review`, `implement`, `wayfinder`, and `git-worktree-runner`. Plan 008 selects only visible gaps: `blast-radius`, `correct`, `receiving-code-review`, `test-audit`, and a hook-verified edit freeze.
 
 VERIFIED: `plans/README.md` links eight execution plans. The upstream evidence table names the inspected revisions for cursor/plugins pstack, gstack, agent-skills, mattpocock/skills, and superpowers. All five license files begin with `MIT License`; attribution remains required for substantial adaptation.
+
+## Imported telemetry removal, 2026-12-14
+
+REPORTED: The user approved architecture proposal `agentsmith-plan-001-r2` and asked for a pull request.
+
+INFERRED decision: delete the repeated telemetry preamble, consent prompt, and terminal run-last section as whole sections. Deleting only marker lines would leave dead variables, partial shell blocks, and consent prose for removed machinery. The structural edit is narrower than a workflow rewrite because it preserves frontmatter, attribution, navigation links, operational instructions, and unrelated `.superstack` project-context use.
+
+VERIFIED correction: the first scanner design treated every `curl -s -X POST` line as forbidden. That design was wrong because `skills/colosseum-copilot/SKILL.md` contains operational Colosseum API examples. The shipped scanner treats `curl -s -X POST` as forbidden only when the same line also contains `telemetry:track`. The exact markers `telemetry:track`, `~/.superstack/telemetry.jsonl`, and `convexUrl` remain forbidden by themselves.
+
+REQUIRED boundary: this is catalog hygiene, not runtime enforcement. It does not prove what an already-running harness cached, does not sandbox agent shell commands, and does not replace the measured-quality work planned later.
+
+### Least confident decisions
+
+1. UNKNOWN: exact-string scanning cannot detect obfuscated telemetry or equivalent behavior written with different commands.
+2. UNKNOWN: already-running harness sessions may retain the removed instructions in memory until restarted.
+3. INFERRED: removing the telemetry consent prompt is safe because it only governed removed telemetry. No user workflow dependency on that pause is established.
