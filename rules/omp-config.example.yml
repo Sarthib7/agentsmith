@@ -1,19 +1,23 @@
-# Snapshot of ~/.omp/agent/config.yml: Oh My Pi model roles and work style.
+# Snapshot of the maintainer backing file ~/omp-config/config.yml.
+# OMP reads it through ~/.omp/agent/config.yml, which symlinks to the backing file
+# in this setup. On a default OMP install, edit ~/.omp/agent/config.yml directly.
+# Contents: Oh My Pi model roles and work style.
 # The role-to-model mapping is the part workflows/orchestration.md relies on.
-# VERIFIED 2026-10-05: exported fields compared with the local source.
+# VERIFIED 2026-12-14: the 16 composed role entries match the local source.
+# Other exported fields are an illustrative snapshot, not a live drift check.
 # Left out on purpose: UI theme and status line, credentials, local permissions
 # and consent flags, and provider controls unrelated to the workflow.
 # Provider and model IDs mirror the live snapshot. Replace them with IDs
 # available in your own OMP configuration.
 modelRoles:
   advisor: anthropic/claude-sonnet-5
-  default: openai-codex/gpt-6-luna
+  default: xai-oauth/grok-4.7
   vision: anthropic/claude-fable-5:max
   plan: anthropic/claude-opus-4-8:xhigh
   designer: anthropic/claude-fable-5:max
   commit: anthropic/claude-opus-4-8:max
   tiny: anthropic/claude-opus-4-8
-  task: anthropic/claude-sonnet-5-5:xhigh
+  task: openai-codex/gpt-6-luna:max
   smol: xai-oauth/grok-4.6
 defaultThinkingLevel: auto
 extendedContext: true
@@ -22,10 +26,13 @@ task:
   isolation:
     enabled: false
   agentModelOverrides:
-    reviewer: anthropic/claude-fable-5
-    scout: xai-oauth/grok-4.6
-    security-reviewer: xai-oauth/grok-4.6:xhigh
-    task: anthropic/claude-sonnet-5-5
+    reviewer: openai-codex/gpt-6-luna:max
+    scout: openai-codex/gpt-6-luna:max
+    security-reviewer: openai-codex/gpt-6-luna:max
+    sonic: openai-codex/gpt-6-luna:max
+    task: openai-codex/gpt-6-luna:max
+    sonnet-builder: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
+    sonnet-tester: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
 
 # Work style. See workflows/orchestration.md for how these play out.
 steeringMode: one-at-a-time   # one steering message at a time while the agent works

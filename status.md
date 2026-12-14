@@ -1,8 +1,8 @@
 # Status
 
-Last updated: 2026-12-02
+Last updated: 2026-12-14
 Updated by: coordinator
-Current phase: Harness experiment instruction-layer rollout
+Current phase: Module composer hardening and upstream-informed improvement roadmap
 
 ## Scope
 
@@ -40,7 +40,9 @@ VERIFIED negative controls: The original missing-input behavior and the pre-corr
 
 ## Completed
 
-- MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED, the 213 line global policy is split into 10 modules under `plugin/modules/`, and `scripts/compose.py` renders `build/AGENTS.md` and `build/CLAUDE.md`. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
+- COMPOSER-HARDENING, owner implementer, status Completed: VERIFIED 2026-12-14, dependency order is validated, symlinked install paths are deduplicated, and OMP role tests compare nested generated keys with the public snapshot. `python3 -B -m unittest discover -s tests -v` returned `Ran 43 tests in 15.541s` and `OK`.
+- IMPROVEMENT-ROADMAP, owner coordinator, status Completed: VERIFIED 2026-12-14, `plans/README.md` plus plans 001 through 008 record a sequential roadmap for telemetry removal, invocation metadata, OMP model budgets, neutral plugin packaging, lifecycle routing, measured skill quality, release safety, and selective upstream ports.
+- MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED historical initial implementation, the 213 line global policy was split into 10 modules under `plugin/modules/`, and `scripts/compose.py` rendered `build/AGENTS.md` and `build/CLAUDE.md`. Corrected 2026-12-14: the current set has 11 modules because `models` renders the separate OMP target. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
 - REPO-METADATA, owner coordinator, status Completed: VERIFIED, GitHub's About fields now include the website URL and the full setup description. `rules/README.md` includes the migration approval gate.
 - HARNESS-AUDIT, owner setup-reviewer, status Completed: REPORTED, the initial Claude example had one differing field and one field absent locally. VERIFIED by coordinator after correction: all 19 remaining Claude fields and all 21 OMP fields match their local sources.
 - RELEASE-SKILLS, owner coordinator, status Completed: VERIFIED, commit `0d61289` was pushed to `main`. Git returned `3fa86f9..0d61289  main -> main`.
@@ -177,6 +179,9 @@ VERIFIED: `git diff --check`, JavaScript syntax, and shell syntax checks exited 
 
 ## Next priorities
 
+- PLAN-001, owner implementer, status Planned: Strip imported telemetry and hidden hook machinery using `plans/001-strip-imported-telemetry.md`.
+- PLAN-002, owner implementer, status Planned: Make invocation metadata consistent using `plans/002-invocation-contract.md`.
+- PLAN-003, owner implementer, status Planned: Validate OMP model selectors and reasoning budgets using `plans/003-omp-model-budgets.md`.
 - PROVENANCE, owner maintainer, status Planned: Record upstream source and license evidence for the additions when available. The current gaps remain explicit in ATTRIBUTION.md.
 
 ## Scope preserved
@@ -260,3 +265,19 @@ VERIFIED: `python3 -B scripts/compose.py --install` printed `installed /Users/sa
 VERIFIED: `python3 -B -m unittest discover -s tests` returned `Ran 41 tests in 0.493s ... OK`, including the new install test that checks the backup content.
 
 VERIFIED limit: this flip makes the module registry authoritative for new edits. An edit written directly to `~/AGENTS.md` now disappears on the next `--install`.
+
+## Composer hardening and roadmap checkpoint, 2026-12-14
+
+REPORTED: The user chose small composer fixes plus a broader roadmap. The roadmap must optimize measured quality, better routing, installable packaging, and safer shipping. The product shape is a neutral core plus harness adapters. Selected upstream skills may be ported, not copied wholesale.
+
+VERIFIED current module state: `plugin/modules/` contains 11 modules. Ten Claude-targeted modules compose the 213 line policy. The eleventh `models` module composes the separate 23 line OMP role output. Older entries that say 10 modules describe the initial implementation before the OMP target.
+
+VERIFIED composer repairs: `validate()` rejects a requirement that does not render before its dependent. `install_paths()` deduplicates paths after symlink resolution. The OMP test parser now uses nested leaf paths such as `task.agentModelOverrides.reviewer`. Public snapshot tests no longer depend on the maintainer's live home directory.
+
+VERIFIED live OMP comparison: a manual check reported `generated keys: 16; live mismatches: 0` against `~/omp-config/config.yml`. On this machine `~/.omp/agent/config.yml` is a symlink whose target is `/Users/sarthiborkar/omp-config/config.yml`. The comparison covers only composed role leaves, not credentials, providers, or machine-local settings.
+
+VERIFIED final checks: `python3 -B scripts/compose.py --check` returned `up to date` for `build/AGENTS.md`, `build/CLAUDE.md`, and `build/omp-model-roles.yml`. `python3 -B rules/sync.py --check` returned `up to date: AGENTS.md`. `python3 -B scripts/build-index.py` returned `OK 148 skills total; 8 verified as mine`. `python3 -B scripts/build-site.py` returned `OK website: six pages, 2 Anatomy views, and 148 skills in _site/`. `python3 -B -m unittest discover -s tests -v` returned `Ran 43 tests` and `OK`. `node --test site/anatomy/model.test.mjs site/architecture-viewer.test.mjs` returned `tests 9` and `pass 9`. The repeated `0 skills` lines during isolated test fixtures are fixture output, not the real catalog count.
+
+VERIFIED roadmap artifacts: `plans/README.md` and eight execution plans exist. Plan 001 covers imported telemetry removal. Plan 002 covers invocation metadata. Plan 003 covers OMP selector validation and reasoning budgets. Plan 004 covers neutral core packaging. Plan 005 covers lifecycle routing and worker contracts. Plan 006 covers measured skill quality. Plan 007 covers shipping evidence and destructive commands. Plan 008 covers selective upstream ports, including `blast-radius`, `correct`, `receiving-code-review`, `test-audit`, and a hook-verified edit freeze.
+
+VERIFIED scope limit: `python3 scripts/compose.py --install` was not run in this checkpoint. Before the checkpoint was committed, no live policy file, live OMP config, plugin installation, hook installation, push, PR, publish, or external comment occurred. The work was still uncommitted at that point.

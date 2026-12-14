@@ -81,15 +81,15 @@ Consumers: `tests/test_compose.py`, `.github/workflows/validate.yml`, `build/AGE
 
 Each module lives at `plugin/modules/<id>/` and holds `module.json` plus `fragment.md`. `render()` joins enabled fragments whose `targets` contain the target name, in ascending `order`, with no added separators. Two targets exist. `claude` owns `AGENTS.md` and `CLAUDE.md`, which receive identical policy text. `omp` owns `omp-model-roles.yml`, which receives only the `models` fragment. Machine keys in `~/omp-config/config.yml`, such as theme, providers, and skill paths, stay hand-managed in the live file.
 
-`validate()` rejects a missing key, a directory and manifest id that disagree, a duplicate id, order, or provide, a non-integer order, a non-boolean `enabled`, a non-string list member, a fragment that does not end with a newline, an unknown target, an unknown requirement, and a requires cycle.
+`validate()` rejects a missing key, a directory and manifest id that disagree, a duplicate id, order, or provide, a non-integer order, a non-boolean `enabled`, a non-string list member, a fragment that does not end with a newline, an unknown target, an unknown requirement, a requires cycle, and a requirement that does not render before its dependent.
 
 `--check` exits 1 and names the stale files when an output differs from the current rendering. CI runs it on every push and pull request, then fails when `build/` changes without a matching module change.
 
-`--install` writes the claude rendering to `~/AGENTS.md` and `~/.claude/CLAUDE.md`. It copies each existing file to `<name>.bak.<YYYYMMDD-HHMMSS>` first. Harness entrypoints symlink to `~/AGENTS.md`, so writing the file keeps every entrypoint valid. `--install` cannot be combined with `--check` or `--out`.
+`--install` writes the claude rendering to `~/AGENTS.md` and `~/.claude/CLAUDE.md`. It copies each existing file to `<name>.bak.<YYYYMMDD-HHMMSS>` first. Paths that resolve to the same file are written once, so a symlinked Claude entrypoint does not produce a duplicate write or backup. Harness entrypoints symlink to `~/AGENTS.md`, so writing the file keeps every entrypoint valid. `--install` cannot be combined with `--check` or `--out`.
 
-VERIFIED: `--install` wrote both live files and printed two backups. The live `~/AGENTS.md`, the live `~/.claude/CLAUDE.md`, and `build/AGENTS.md` all returned sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so the flip changed no text.
+VERIFIED historical record, 2026-12-02: `--install` wrote both live files and printed two backups. The live `~/AGENTS.md`, the live `~/.claude/CLAUDE.md`, and `build/AGENTS.md` all returned sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, so the flip changed no text. This predates symlink deduplication.
 
-VERIFIED: `build/AGENTS.md` and `build/CLAUDE.md` have sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`, the same as the live `~/AGENTS.md`. Composing 10 modules returns 213 lines.
+VERIFIED correction, 2026-12-14: on the maintainer machine `~/.claude/CLAUDE.md` symlinks to `~/AGENTS.md`. `--install` now writes that resolved file once and creates one backup. The module set has 11 modules. Ten Claude-targeted modules compose the 213 line policy. The eleventh `models` module composes the separate 23 line OMP role output. `build/AGENTS.md` and `build/CLAUDE.md` still have sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`.
 
 ## Least confident decisions
 

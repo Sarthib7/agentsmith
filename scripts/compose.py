@@ -142,6 +142,14 @@ def validate(modules):
         if state.get(module["id"]) is None:
             visit(module["id"], [module["id"]])
 
+    orders = {module["id"]: module["order"] for module in modules}
+    for module in modules:
+        for requirement in module["requires"]:
+            if orders[requirement] >= module["order"]:
+                raise ManifestError(
+                    f"{module['id']}: requires {requirement!r}, but {requirement!r} does not render earlier"
+                )
+
     return modules
 
 
@@ -200,9 +208,18 @@ def stale_paths(modules, out_dir=DEFAULT_OUT, target="claude"):
 
 
 def install_paths(home=None):
-    """Return the live files that --install writes."""
+    """Return the live files that --install writes, with symlink aliases removed."""
     home = pathlib.Path(home) if home is not None else pathlib.Path.home()
-    return [home / name for name in APPLY_FILES["claude"]]
+    paths = [home / name for name in APPLY_FILES["claude"]]
+    unique = []
+    resolved = set()
+    for path in paths:
+        key = path.resolve(strict=False)
+        if key in resolved:
+            continue
+        resolved.add(key)
+        unique.append(path)
+    return unique
 
 
 def install(modules, home=None, stamp=None):

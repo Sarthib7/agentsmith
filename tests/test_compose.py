@@ -12,25 +12,30 @@ spec = importlib.util.spec_from_file_location("compose", COMPOSE_PATH)
 compose = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(compose)
 
-LIVE_RULES = pathlib.Path.home() / "AGENTS.md"
-LIVE_OMP = pathlib.Path.home() / "omp-config" / "config.yml"
+PUBLIC_OMP = ROOT / "rules" / "omp-config.example.yml"
 
 
-def role_pairs(text):
-    """Map 'section.key' to value for the flat YAML blocks this repo renders."""
+def leaf_pairs(text):
+    """Map nested YAML leaf keys to values for the subset this repo renders."""
     pairs = {}
-    section = None
+    stack = []
     for line in text.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
-        if not line.startswith(" "):
-            section = stripped.split(":", 1)[0]
+        indent = len(line) - len(line.lstrip(" "))
+        key, separator, value = stripped.partition(":")
+        if not separator:
             continue
-        if ":" not in stripped:
-            continue
-        key, value = stripped.split(":", 1)
-        pairs[f"{section}.{key.strip()}"] = value.strip()
+        while stack and stack[-1][0] >= indent:
+            stack.pop()
+        key = key.strip()
+        value = value.strip()
+        if value:
+            path = [item[1] for item in stack] + [key]
+            pairs[".".join(path)] = value
+        else:
+            stack.append((indent, key))
     return pairs
 
 
@@ -71,23 +76,21 @@ class ComposeTests(unittest.TestCase):
                         path.read_text(encoding="utf-8"), compose.render(modules, target)
                     )
 
-    @unittest.skipUnless(LIVE_RULES.exists(), "live ~/AGENTS.md is absent")
-    def test_render_matches_live_global_rules(self):
+    def test_omp_roles_match_public_config_example(self):
         modules = compose.validate(compose.load_modules())
-        self.assertEqual(compose.render(modules), LIVE_RULES.read_text(encoding="utf-8"))
-
-    @unittest.skipUnless(LIVE_OMP.exists(), "live ~/omp-config/config.yml is absent")
-    def test_omp_roles_match_live_config(self):
-        modules = compose.validate(compose.load_modules())
-        generated = role_pairs(compose.render(modules, "omp"))
-        live = role_pairs(LIVE_OMP.read_text(encoding="utf-8"))
+        generated = leaf_pairs(compose.render(modules, "omp"))
+        public = leaf_pairs(PUBLIC_OMP.read_text(encoding="utf-8"))
         mismatched = {
-            key: (value, live.get(key))
+            key: (value, public.get(key))
             for key, value in generated.items()
-            if live.get(key) != value
+            if public.get(key) != value
         }
         self.assertTrue(generated, "the omp renderer returned no role lines")
         self.assertEqual(mismatched, {})
+
+    def test_nested_yaml_leaves_use_their_full_path(self):
+        pairs = leaf_pairs("task:\n  agentModelOverrides:\n    reviewer: model-a\n")
+        self.assertEqual(pairs, {"task.agentModelOverrides.reviewer": "model-a"})
 
     def test_duplicate_order_is_rejected(self):
         modules = [manifest("one", 10), manifest("two", 10)]
@@ -100,6 +103,14 @@ class ComposeTests(unittest.TestCase):
             manifest("two", 20, requires=("one",)),
         ]
         with self.assertRaisesRegex(compose.ManifestError, "cycle"):
+            compose.validate(modules)
+
+    def test_requires_must_render_before_dependents(self):
+        modules = [
+            manifest("one", 10, requires=("two",)),
+            manifest("two", 20),
+        ]
+        with self.assertRaisesRegex(compose.ManifestError, "does not render earlier"):
             compose.validate(modules)
 
     def test_unknown_target_is_rejected(self):
@@ -126,6 +137,20 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual(
                 backups[0].read_text(encoding="utf-8"), "old policy\n"
             )
+
+    def test_install_deduplicates_symlinked_claude_entrypoint(self):
+        modules = compose.validate(compose.load_modules())
+        with tempfile.TemporaryDirectory() as directory:
+            home = pathlib.Path(directory)
+            live = home / "AGENTS.md"
+            live.write_text("old policy\n", encoding="utf-8")
+            claude_dir = home / ".claude"
+            claude_dir.mkdir()
+            (claude_dir / "CLAUDE.md").symlink_to(live)
+            written, backups = compose.install(modules, home=home, stamp="TEST")
+            self.assertEqual(written, [live])
+            self.assertEqual(backups, [home / "AGENTS.md.bak.TEST"])
+            self.assertTrue((claude_dir / "CLAUDE.md").is_symlink())
 
     def test_check_reports_missing_output(self):
         modules = compose.load_modules()
