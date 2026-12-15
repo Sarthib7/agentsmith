@@ -1,0 +1,16 @@
+{
+  "id": "security",
+  "version": "1.0.0",
+  "kind": "policy",
+  "order": 95,
+  "requires": [
+    "verification"
+  ],
+  "provides": [
+    "policy:security"
+  ],
+  "targets": [
+    "claude"
+  ],
+  "enabled": true
+}

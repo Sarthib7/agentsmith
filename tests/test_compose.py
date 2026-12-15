@@ -56,7 +56,7 @@ def manifest(module_id, order, requires=(), targets=("claude",), fragment="text\
 class ComposeTests(unittest.TestCase):
     def test_manifests_validate(self):
         modules = compose.validate(compose.load_modules())
-        self.assertEqual(len(modules), 11)
+        self.assertEqual(len(modules), 12)
         self.assertEqual(
             [module["order"] for module in modules], sorted(module["order"] for module in modules)
         )
