@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 Updated by: coordinator
 Current phase: Module composer hardening and upstream-informed improvement roadmap
 
@@ -40,6 +40,7 @@ VERIFIED negative controls: The original missing-input behavior and the pre-corr
 
 ## Completed
 
+- SECURITY-STANDARDS, owner implementer, status Completed: VERIFIED 2026-12-15, `plugin/modules/security/` adds the security standards module covering secrets and credentials, untrusted content and prompt injection, supply chain rules, and trust boundaries. `workflows/agentic-engineering.md` gains a security rules section for shared repository work, and `workflows/orchestration.md` gains delegation rules for secrets in briefs and untrusted subagent output. Evidence in the 2026-12-15 checkpoint below.
 - COMPOSER-HARDENING, owner implementer, status Completed: VERIFIED 2026-12-14, dependency order is validated, symlinked install paths are deduplicated, and OMP role tests compare nested generated keys with the public snapshot. `python3 -B -m unittest discover -s tests -v` returned `Ran 43 tests in 15.541s` and `OK`.
 - IMPROVEMENT-ROADMAP, owner coordinator, status Completed: VERIFIED 2026-12-14, `plans/README.md` plus plans 001 through 008 record a sequential roadmap for telemetry removal, invocation metadata, OMP model budgets, neutral plugin packaging, lifecycle routing, measured skill quality, release safety, and selective upstream ports.
 - MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED historical initial implementation, the 213 line global policy was split into 10 modules under `plugin/modules/`, and `scripts/compose.py` rendered `build/AGENTS.md` and `build/CLAUDE.md`. Corrected 2026-12-14: the current set has 11 modules because `models` renders the separate OMP target. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
@@ -299,3 +300,17 @@ VERIFIED final checks: `python3 -B scripts/compose.py --check` returned `up to d
 VERIFIED CI shape checks: `node site/anatomy/build.mjs --audit` and `node site/anatomy/build.mjs --light --audit` each exited 0 after repeated `audit passed` reports. Path-limited diff checks for the two Anatomy outputs, catalog outputs, README, and composed build files each exited 0.
 
 VERIFIED scope limit: this checkpoint removes instruction text only. It does not enforce runtime behavior, change live policy files, edit OMP configuration, remove `.superstack` project-context use, or modify credentials. At this checkpoint the branch had not been pushed and no pull request had been opened.
+
+## Security standards module checkpoint, 2026-12-15
+
+REPORTED: The user asked for security standards and updated agent workflows, and chose the policy module plus agent workflow documents as scope. Catalog security lint, CI secret scanning, and GitHub workflow changes were offered and not selected.
+
+VERIFIED: `python3 -B scripts/compose.py` wrote the composed outputs and `--check` printed `up to date` for `build/AGENTS.md`, `build/CLAUDE.md`, and `build/omp-model-roles.yml`. The security standards section renders at `build/AGENTS.md:198` between the git commit rules and the workflows section. The composed file is generated; the live `~/AGENTS.md` was not modified because `compose.py --install` was not run.
+
+VERIFIED correction: the MODULES-COMPOSE entry above says the current set has 11 modules. That count is now stale. The security module makes 12. The `test_manifests_validate` count assertion moved from 11 to 12 in the same branch.
+
+VERIFIED final checks: `python3 -B -m unittest discover -s tests` printed `Ran 47 tests` and `OK`. `python3 -B rules/sync.py --check` printed `up to date: AGENTS.md`. `python3 -B scripts/build-index.py` printed `OK 148 skills total; 8 verified as mine`. `python3 -B scripts/build-site.py` printed `OK website: six pages, 2 Anatomy views, and 148 skills in _site/`. `node --test site/anatomy/model.test.mjs site/architecture-viewer.test.mjs` printed `pass 9` and `fail 0`.
+
+VERIFIED writing check: the `avoid-ai-writing` detector scored the new fragment 1 and the two edited workflows 2 and 1. The baseline scores of the same workflow files before this branch were identical, so the flags are pre-existing house style artifacts, not new tells.
+
+VERIFIED scope limit: this checkpoint adds policy text and workflow guidance only. It does not enforce runtime behavior, install anything, modify live policy files, or scan the catalog. Runtime enforcement, catalog security lint, and CI secret scanning remain unimplemented by explicit scope choice.
