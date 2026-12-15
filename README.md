@@ -1,12 +1,29 @@
+<div align="center">
+
+<img src="site/icon.svg" width="96" alt="Agentsmith icon">
+
 # Agentsmith
 
-My setup for agentic engineering: rules, workflows, harness configuration, and skills.
+**One setup for agentic engineering: rules, workflows, harness configuration, and skills.**
+
+<!-- counts:start -->
+![skills](https://img.shields.io/badge/skills-148-1a1a1a?style=flat-square&labelColor=1a1a1a&color=FF51FF)
+![setup skills](https://img.shields.io/badge/setup%20skills-31-1a1a1a?style=flat-square)
+![coding](https://img.shields.io/badge/coding-78-1a1a1a?style=flat-square)
+![crypto](https://img.shields.io/badge/crypto-25-1a1a1a?style=flat-square)
+![writing](https://img.shields.io/badge/writing-6-1a1a1a?style=flat-square)
+![product](https://img.shields.io/badge/product-8-1a1a1a?style=flat-square)
+<!-- counts:end -->
+
+**[Read the setup guide](https://sarthib7.github.io/agentsmith/)** · [Search skills](https://sarthib7.github.io/agentsmith/skills.html) · [Contribute](CONTRIBUTING.md)
+
+</div>
+
+---
 
 <!-- VERIFIED: rules/README.md and workflows/orchestration.md name OMP as the primary harness. rules/omp-config.example.yml records its model roles. -->
 
 Oh My Pi (`omp`) is my primary harness. This repository records how I configure it and coordinate agents.
-
-**[Read the setup guide](https://sarthib7.github.io/agentsmith/)** · [Search skills](https://sarthib7.github.io/agentsmith/skills.html) · [Contribute](CONTRIBUTING.md)
 
 ## Explore the setup
 
@@ -34,17 +51,6 @@ The OMP file is a configuration snapshot. The workflow explains how its model ro
 ## Find and install skills
 
 The skills CLI installs task instructions. Configure the rules, workflows, and harness separately through the guides above.
-
-The badges count skills in each catalog category.
-
-<!-- counts:start -->
-![skills](https://img.shields.io/badge/skills-148-1a1a1a?style=flat-square&labelColor=1a1a1a&color=FF51FF)
-![setup skills](https://img.shields.io/badge/setup%20skills-31-1a1a1a?style=flat-square)
-![coding](https://img.shields.io/badge/coding-78-1a1a1a?style=flat-square)
-![crypto](https://img.shields.io/badge/crypto-25-1a1a1a?style=flat-square)
-![writing](https://img.shields.io/badge/writing-6-1a1a1a?style=flat-square)
-![product](https://img.shields.io/badge/product-8-1a1a1a?style=flat-square)
-<!-- counts:end -->
 
 Browse skill categories: [Coding](SKILLS.md#coding) · [Crypto](SKILLS.md#crypto) · [Writing](SKILLS.md#writing) · [Product](SKILLS.md#product) · [Response and session skills](SKILLS.md#rules).
 
