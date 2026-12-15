@@ -35,7 +35,7 @@ Use this skill when users want to:
 - Wire `fromDatabase`, `fromService`, `fromGroup`, `sync: false`, or `generateValue` in Blueprints
 - Debug missing vars, secret files, precedence, or platform-injected names
 
-For full Blueprint authoring, pair with **render-blueprints**. For first-time deploys, **render-deploy**. For web service behavior and ports, **render-web-services**.
+For full Blueprint authoring, pair with **render-blueprints**. For first-time deploys, tell the user to invoke `/render-deploy`. For web service behavior and ports, **render-web-services**.
 
 ## Setting Variables
 

@@ -30,7 +30,7 @@ Apply this skill when the user:
 - Hits **connection limits**, **SSL errors**, or **latency** between services and DB
 - Authors **Blueprint** `databases` / `readReplicas` or wires `fromDatabase`
 
-For deploy flows and Blueprint basics, see **render-deploy** and **render-blueprints**. For private networking between services, see **render-networking**. For env var patterns, see **render-env-vars**.
+For deploy flows, tell the user to invoke `/render-deploy`. For Blueprint basics, see **render-blueprints**. For private networking between services, see **render-networking**. For env var patterns, see **render-env-vars**.
 
 ## Connection Patterns
 

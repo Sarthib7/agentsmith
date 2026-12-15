@@ -29,7 +29,7 @@ Render uses **BuildKit** for Docker builds. All compute service types that suppo
 - **Multi-stage builds**, **build args**, **secrets**, and **layer caching**
 - **Performance** and **security** hardening of container images on Render
 
-For full Blueprint authoring, see **render-blueprints**. For end-to-end deploy flows, see **render-deploy**.
+For full Blueprint authoring, see **render-blueprints**. For end-to-end deploy flows, tell the user to invoke `/render-deploy`.
 
 ## Render Docker Builds
 

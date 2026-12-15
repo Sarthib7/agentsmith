@@ -47,12 +47,12 @@ If the repo already has a different stack, match it. Do not rewrite the stack.
 
    > **Set up brand guidelines for this project?**
    >
-   > I can run `brand-design` now — it walks you through picking a palette, typography, and tone. Takes 2–3 minutes.
+   > You can run `/brand-design` now. It walks you through picking a palette, typography, and tone. Takes 2–3 minutes.
    >
-   > - **Yes** → I'll run `brand-design` now. Components generated after will use your brand.
+   > - **Yes** → Run `/brand-design` now. Components generated after it finishes will use your brand.
    > - **No** → I'll use shadcn's default neutral theme for now. You can set up brand guidelines anytime by saying **`/brand-design`** or "pick brand colors" — components you generate before then will use defaults, and you can re-theme the whole project later in one pass.
 
-   **If they say Yes:** invoke `brand-design` and wait for it to finish. After it writes `brand.md`, continue with the component task using the new brand tokens.
+   **If they say Yes:** tell the user to invoke `/brand-design`. Pause the component task until it finishes. After it writes `brand.md`, continue with the component task using the new brand tokens.
 
    **If they say No, or don't answer clearly:** write a deferred `brand.md` to the project root with the following exact contents (filling in the project name if known, otherwise leave the placeholder):
 

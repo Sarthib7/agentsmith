@@ -1,0 +1,5 @@
+interface:
+  display_name: "To PRD"
+  short_description: "Publish a product requirements document"
+policy:
+  allow_implicit_invocation: false

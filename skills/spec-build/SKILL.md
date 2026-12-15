@@ -7,7 +7,7 @@ description: |
   a new §V invariant would prevent recurrence. Triggers when the user asks
   to build, implement, execute the spec, or tackle a specific §T task
   (`build §T.3`, `build --next`, `implement next task`, `run the build`).
-  Expects SPEC.md to exist; if not, defers to the spec skill.
+  Expects SPEC.md to exist; if not, tells the user to invoke the spec skill.
 ---
 
 # build — implement spec
@@ -52,14 +52,14 @@ On test/build failure:
 1. Read failure output.
 2. Ask: is failure (a) my code bug, (b) spec wrong, or (c) unspecified edge case?
 3. If (a) → fix code, re-run. No spec change.
-4. If (b) or (c) → invoke spec skill with `bug: <cause>` first, let it update §V and §B, then resume build against updated spec.
+4. If (b) or (c) → stop and tell the user to invoke the spec skill with `bug: <cause>`. Resume build only after the user approves the updated spec.
 
 Rule: never silently fix root-cause without considering backprop. §B is the memory that stops recurrence.
 
 ## WRITE POLICY
 
 - Only flip §T status. No other SPEC.md edits from build.
-- Other spec edits → invoke spec skill.
+- Other spec edits → tell the user to invoke the spec skill.
 - Commit after each §T completes. Message: `T<n>: <goal line>` + §V cites.
 
 ## VERIFICATION

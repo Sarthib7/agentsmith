@@ -1,0 +1,5 @@
+interface:
+  display_name: "Brand Design"
+  short_description: "Generate and apply brand design"
+policy:
+  allow_implicit_invocation: false

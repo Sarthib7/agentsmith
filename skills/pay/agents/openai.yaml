@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pay"
+  short_description: "User-approved paid API access"
+policy:
+  allow_implicit_invocation: false

@@ -9,6 +9,7 @@ description: |
   "amend §V.3", "distill spec from code", "spec this idea". Reads and
   follows FORMAT.md for the caveman encoding rules and pipe-table shape
   of §T and §B.
+disable-model-invocation: true
 ---
 
 # spec — spec mutator
