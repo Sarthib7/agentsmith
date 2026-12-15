@@ -1,8 +1,8 @@
 # Status
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 Updated by: coordinator
-Current phase: Module composer hardening and upstream-informed improvement roadmap
+Current phase: PLAN-002 skill invocation contract
 
 ## Scope
 
@@ -40,6 +40,8 @@ VERIFIED negative controls: The original missing-input behavior and the pre-corr
 
 ## Completed
 
+- PLAN-002, owner implementer, status Completed: VERIFIED 2026-12-15, invocation metadata is consistent and validated. `scripts/build-index.py` projects `disable-model-invocation` into a catalog `invocation` bit, validates the OpenAI `policy.allow_implicit_invocation` projection with a strict fail-closed YAML subset, and recursively rejects misplaced `openai.yaml` files. Ten high-risk skills were reclassified: nine to user-invoked (`spec`, `to-prd`, `to-issues`, `brand-design`, `caveman-compress`, `deploy-to-mainnet`, `render-deploy`, `apply-grant`, `pay`) and one to model-invoked (`implement`). Known nested invocation violations became human handoffs in `spec-build`, the four Render reference skills, `frontend-design-guidelines`, `diagnose`, `review`, `to-prd`, and `to-issues`. VERIFIED counts: 148 skills, 32 user-invoked, 116 model-invoked. VERIFIED checks: `python3 -B scripts/build-index.py` printed `OK 148 skills total; 8 verified as mine`; `python3 -B -m unittest discover -s tests -v` printed `Ran 73 tests` and `OK`; compose and rules sync checks printed `up to date`; `python3 -B scripts/build-site.py` printed `OK website: six pages, 2 Anatomy views, and 148 skills in _site/`; node tests printed `pass 9` and `fail 0`. VERIFIED parser evidence: an in-session differential harness compared the strict parser against PyYAML 6.0.3 across 72 mutated documents and reported zero fail-open mismatches. REPORTED acceptance review: a read-only reviewer returned ACCEPTANCE-CLEAN after verifying zero-space separator rejection and three independent mutation probes. LIMIT: runtime invocation enforcement was not proven in any live harness. Full record in `docs/skill-invocation.md`.
+- PLAN-001, owner implementer, status Completed: REPORTED in PR #17, imported telemetry removal merged at 2026-12-14T15:56:10Z in merge commit `39319471985ce2ab55e6c3f79a6428d110837782`. The PR body reports `Ran 47 tests in 69.195s` and `OK`; that result is remote-report evidence, not rerun evidence in this session.
 - COMPOSER-HARDENING, owner implementer, status Completed: VERIFIED 2026-12-14, dependency order is validated, symlinked install paths are deduplicated, and OMP role tests compare nested generated keys with the public snapshot. `python3 -B -m unittest discover -s tests -v` returned `Ran 43 tests in 15.541s` and `OK`.
 - IMPROVEMENT-ROADMAP, owner coordinator, status Completed: VERIFIED 2026-12-14, `plans/README.md` plus plans 001 through 008 record a sequential roadmap for telemetry removal, invocation metadata, OMP model budgets, neutral plugin packaging, lifecycle routing, measured skill quality, release safety, and selective upstream ports.
 - MODULES-COMPOSE, owner coordinator, status Completed: VERIFIED historical initial implementation, the 213 line global policy was split into 10 modules under `plugin/modules/`, and `scripts/compose.py` rendered `build/AGENTS.md` and `build/CLAUDE.md`. Corrected 2026-12-14: the current set has 11 modules because `models` renders the separate OMP target. The two outputs and the live `~/AGENTS.md` share sha256 `99e1aadf00b31f61ce2436977a694166f40b6a31ea0e35d05554981962cd0cba`. `python3 -B -m unittest discover -s tests` returned `Ran 34 tests ... OK`. A one line fragment mutation made `compose.py --check` print `stale:` and exit 1; the restored fragment exited 0. CI now runs the check and diffs `build/`.
@@ -179,8 +181,6 @@ VERIFIED: `git diff --check`, JavaScript syntax, and shell syntax checks exited 
 
 ## Next priorities
 
-- PLAN-001, owner implementer, status Planned: Strip imported telemetry and hidden hook machinery using `plans/001-strip-imported-telemetry.md`.
-- PLAN-002, owner implementer, status Planned: Make invocation metadata consistent using `plans/002-invocation-contract.md`.
 - PLAN-003, owner implementer, status Planned: Validate OMP model selectors and reasoning budgets using `plans/003-omp-model-budgets.md`.
 - PROVENANCE, owner maintainer, status Planned: Record upstream source and license evidence for the additions when available. The current gaps remain explicit in ATTRIBUTION.md.
 

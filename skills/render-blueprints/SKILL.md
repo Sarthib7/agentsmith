@@ -34,7 +34,7 @@ Apply this skill when the user:
 - Validates YAML against Render’s schema or CLI
 - Asks what can or cannot change after a resource is created
 
-For end-to-end deploy flows and MCP/CLI operations, see **render-deploy**. For env var strategy outside Blueprint syntax, see **render-env-vars**. For Docker-specific Blueprint fields, see **render-docker**.
+For end-to-end deploy flows and MCP/CLI operations, tell the user to invoke `/render-deploy`. For env var strategy outside Blueprint syntax, see **render-env-vars**. For Docker-specific Blueprint fields, see **render-docker**.
 
 ## Blueprint Structure
 

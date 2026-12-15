@@ -1,0 +1,5 @@
+interface:
+  display_name: "Caveman Compress"
+  short_description: "Compress memory files with backup"
+policy:
+  allow_implicit_invocation: false
