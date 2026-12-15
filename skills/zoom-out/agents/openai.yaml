@@ -1,0 +1,5 @@
+interface:
+  display_name: "Zoom Out"
+  short_description: "Broader context and higher-level perspective"
+policy:
+  allow_implicit_invocation: false

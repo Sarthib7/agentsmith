@@ -7,6 +7,7 @@ metadata:
   author: Render
   version: "1.1.0"
   category: deployment
+disable-model-invocation: true
 ---
 
 # Deploy to Render

@@ -1,0 +1,5 @@
+interface:
+  display_name: "To Issues"
+  short_description: "Publish implementation issues"
+policy:
+  allow_implicit_invocation: false

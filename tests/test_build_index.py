@@ -49,6 +49,11 @@ class CatalogTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(f"---\n{metadata}\n---\n\n# Skill\n", encoding="utf-8")
 
+    def write_openai_yaml(self, directory, content, nested=True):
+        path = self.repo / directory / "agents" / "openai.yaml" if nested else self.repo / directory / "openai.yaml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content, encoding="utf-8")
+
     def run_builder(self):
         output, errors = io.StringIO(), io.StringIO()
         with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
@@ -133,6 +138,7 @@ class CatalogTests(unittest.TestCase):
                 "section": "coding",
                 "group": "Review",
                 "authored": False,
+                "invocation": "model",
             },
             {
                 "name": "beta",
@@ -141,6 +147,7 @@ class CatalogTests(unittest.TestCase):
                 "section": "coding",
                 "group": "Review",
                 "authored": True,
+                "invocation": "model",
             },
         ])
 
@@ -169,6 +176,211 @@ class CatalogTests(unittest.TestCase):
         first = {path: (self.repo / path).read_bytes() for path in self.outputs}
         self.assertEqual(self.run_builder()[0], 0)
         self.assertEqual({path: (self.repo / path).read_bytes() for path in self.outputs}, first)
+
+    def test_invocation_defaults_to_model(self):
+        self.assertEqual(
+            [skill["invocation"] for skill in self.builder.load_catalog()],
+            ["model", "model"],
+        )
+
+    def test_disable_model_invocation_means_user(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: false\n",
+        )
+        self.assertEqual(self.builder.load_catalog()[0]["invocation"], "user")
+
+    def test_user_invoked_skill_requires_openai_policy(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.assert_rejected_without_writes("user-invoked skill missing OpenAI invocation policy")
+
+    def test_user_invoked_skill_rejects_implicit_openai_policy(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: true\n",
+        )
+        self.assert_rejected_without_writes("user-invoked skill requires allow_implicit_invocation: false")
+
+    def test_model_invoked_skill_rejects_user_only_openai_policy(self):
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: false\n",
+        )
+        self.assert_rejected_without_writes("model-invoked skill has allow_implicit_invocation: false")
+
+    def test_openai_yaml_outside_agents_directory_is_rejected(self):
+        self.write_openai_yaml("skills/alpha", "policy:\n  allow_implicit_invocation: true\n", nested=False)
+        self.assert_rejected_without_writes("misplaced openai.yaml")
+
+    def test_openai_yaml_below_non_agents_directory_is_rejected(self):
+        path = self.repo / "skills" / "alpha" / "references" / "openai.yaml"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("policy:\n  allow_implicit_invocation: true\n", encoding="utf-8")
+        self.assert_rejected_without_writes("misplaced openai.yaml")
+
+    def test_nested_openai_policy_key_does_not_count(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  metadata:\n    allow_implicit_invocation: false\n",
+        )
+        self.assert_rejected_without_writes("unknown policy key")
+
+    def test_quoted_openai_policy_boolean_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: \"false\"\n",
+        )
+        self.assert_rejected_without_writes("invalid allow_implicit_invocation")
+
+    def test_quoted_disable_model_invocation_boolean_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: \"true\"",
+        )
+        self.assert_rejected_without_writes("invalid disable-model-invocation")
+
+    def test_quoted_disable_model_invocation_key_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            'name: alpha\ndescription: Collected skill.\n"disable-model-invocation": true',
+        )
+        self.assert_rejected_without_writes("invalid quoted disable-model-invocation key")
+
+    def test_multiline_disable_model_invocation_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true\n  continuation",
+        )
+        self.assert_rejected_without_writes("invalid multiline disable-model-invocation")
+
+    def test_quoted_openai_policy_key_is_rejected(self):
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  \"allow_implicit_invocation\": false\n",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical policy child key")
+
+    def test_multiline_openai_policy_scalar_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: false\n    continuation\n",
+        )
+        self.assert_rejected_without_writes("invalid multiline allow_implicit_invocation")
+
+    def test_noncanonical_policy_key_is_rejected(self):
+        self.write_openai_yaml("skills/alpha", "policy :\n  allow_implicit_invocation: false\n")
+        self.assert_rejected_without_writes("invalid noncanonical OpenAI metadata key")
+
+    def test_tagged_root_policy_key_is_rejected(self):
+        self.write_openai_yaml("skills/alpha", "!!str policy:\n  allow_implicit_invocation: false\n")
+        self.assert_rejected_without_writes("invalid noncanonical OpenAI metadata key")
+
+    def test_noncanonical_disable_model_invocation_key_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation : true",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical disable-model-invocation")
+
+    def test_duplicate_disable_model_invocation_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: false\ndisable-model-invocation: true",
+        )
+        self.assert_rejected_without_writes("duplicate disable-model-invocation")
+
+    def test_indented_root_policy_is_rejected(self):
+        self.write_openai_yaml(
+            "skills/alpha",
+            "  policy:\n    allow_implicit_invocation: false\n",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical policy indentation")
+
+    def test_indented_disable_model_invocation_key_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\n  disable-model-invocation: true",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical disable-model-invocation")
+
+    def test_tagged_openai_policy_key_is_rejected(self):
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  !!str allow_implicit_invocation: false\n",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical policy child key")
+
+    def test_tagged_disable_model_invocation_key_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\n!!str disable-model-invocation: true",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical disable-model-invocation")
+
+    def test_zero_space_openai_separator_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation:false\n",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical policy child key")
+
+    def test_zero_space_frontmatter_separator_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation:true",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical disable-model-invocation")
+
+    def test_tab_frontmatter_separator_is_rejected(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation:\ttrue",
+        )
+        self.assert_rejected_without_writes("invalid noncanonical disable-model-invocation")
+
+    def test_generated_index_exposes_invocation(self):
+        self.write_skill(
+            "skills/alpha",
+            "name: alpha\ndescription: Collected skill.\ndisable-model-invocation: true",
+        )
+        self.write_openai_yaml(
+            "skills/alpha",
+            "policy:\n  allow_implicit_invocation: false\n",
+        )
+        code, _, errors = self.run_builder()
+        self.assertEqual((code, errors), (0, ""))
+        index = (self.repo / "SKILLS.md").read_text(encoding="utf-8")
+        self.assertIn("| Skill | What it does | Invocation |", index)
+        self.assertIn("| [`alpha`](skills/alpha/SKILL.md) | Collected skill. | user |", index)
+        self.assertIn("| [`beta`](my-skills/beta/SKILL.md) | Authored skill. | model |", index)
+
 
 
 if __name__ == "__main__":

@@ -155,10 +155,21 @@ def frontmatter(path):
         text = f.read()
     m = re.match(r"^---\n(.*?)\n---", text, re.S)
     if not m:
-        return None, None
+        return None, None, False
     fm = m.group(1)
 
     def field(key):
+        first_key_line = True
+        for line in fm.splitlines():
+            if not line.strip() or line.strip().startswith("#"):
+                continue
+            indent = len(line) - len(line.lstrip(" "))
+            if first_key_line:
+                if indent:
+                    raise ValueError(f"invalid frontmatter root indentation: {path}")
+                first_key_line = False
+            if indent == 0 and not re.match(r"^[A-Za-z0-9_-]+:(?: |$)", line):
+                raise ValueError(f"invalid noncanonical frontmatter key: {path}")
         mm = re.search(rf"^{key}:[ \t]*(.*)$", fm, re.M)
         if not mm:
             return None
@@ -181,7 +192,124 @@ def frontmatter(path):
             raise ValueError(f"invalid plain {key}: {path}; quote colon separators or use a block scalar")
         return value.strip("'\"")
 
-    return field("name"), field("description")
+    def scalar_field(key):
+        occurrences = []
+        for line in fm.splitlines():
+            if not line.strip():
+                continue
+            key_text = line.partition(":")[0].strip()
+            if re.search(rf"(?<![\w-]){re.escape(key)}(?![\w-])", key_text):
+                occurrences.append((line, key_text))
+        if len(occurrences) > 1:
+            raise ValueError(f"duplicate {key}: {path}")
+        if not occurrences:
+            return None
+        line, key_text = occurrences[0]
+        mm = re.match(rf"^{re.escape(key)}:((?: .*)?)$", line)
+        if not mm:
+            kind = "quoted" if key_text.startswith(("'", '\"')) else "noncanonical"
+            raise ValueError(f"invalid {kind} {key} key: {path}; use an exact unquoted key")
+        lines = fm.splitlines()
+        idx = lines.index(line)
+        for follow in lines[idx + 1:]:
+            if not follow.strip() or follow.strip().startswith("#"):
+                continue
+            if follow[:1].isspace():
+                raise ValueError(f"invalid multiline {key}: {path}; use boolean true or false")
+            break
+        return mm.group(1).strip()
+
+    disabled = scalar_field("disable-model-invocation")
+    if disabled is not None and disabled not in {"true", "false"}:
+        raise ValueError(f"invalid disable-model-invocation {disabled!r}: {path}; use boolean true or false")
+
+    return field("name"), field("description"), disabled == "true"
+
+
+def openai_invocation_policy(path):
+    """Return the direct boolean OpenAI implicit invocation policy, or None."""
+    in_policy = False
+    child_indent = None
+    seen = False
+    result = None
+    policy_seen = False
+    scalar_open = False
+    root_seen = False
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            indent = len(line) - len(line.lstrip(" "))
+            if not root_seen:
+                if indent:
+                    key = stripped.partition(":")[0].strip()
+                    if key.strip("'\"") == "policy":
+                        raise ValueError(f"invalid noncanonical policy indentation: {path}; use exact root `policy:`")
+                    raise ValueError(f"invalid OpenAI metadata root indentation: {path}")
+                root_seen = True
+            if indent == 0 and not re.match(r"^[A-Za-z0-9_-]+:(?: |$)", line):
+                raise ValueError(f"invalid noncanonical OpenAI metadata key: {path}")
+            if indent == 0:
+                key = stripped.partition(":")[0].strip()
+                if key.strip("'\"") == "policy":
+                    if policy_seen:
+                        raise ValueError(f"duplicate policy: {path}")
+                    policy_seen = True
+                    if stripped != "policy:":
+                        kind = "quoted" if key != "policy" else "noncanonical"
+                        raise ValueError(f"invalid {kind} policy key or value: {path}; use exact `policy:`")
+                    in_policy = True
+                    child_indent = None
+                    scalar_open = False
+                else:
+                    in_policy = False
+                    scalar_open = False
+                continue
+            if not in_policy:
+                key = stripped.partition(":")[0].strip()
+                if key.strip("'\"") == "policy":
+                    raise ValueError(f"invalid noncanonical policy indentation: {path}; use exact root `policy:`")
+                continue
+            if child_indent is None:
+                child_indent = indent
+            if indent > child_indent:
+                if scalar_open:
+                    raise ValueError(f"invalid multiline allow_implicit_invocation: {path}; use boolean true or false")
+                continue
+            if indent < child_indent:
+                raise ValueError(f"invalid policy indentation: {path}")
+            scalar_open = False
+            if not re.match(r"^[A-Za-z0-9_-]+:(?: |$)", stripped):
+                raise ValueError(f"invalid noncanonical policy child key: {path}")
+            key = stripped.partition(":")[0].strip()
+            if key != "allow_implicit_invocation":
+                if key.strip("'\"") == "allow_implicit_invocation":
+                    raise ValueError(f"invalid quoted allow_implicit_invocation key: {path}; use an unquoted key")
+                raise ValueError(f"unknown policy key {key!r}: {path}; the strict subset allows only allow_implicit_invocation")
+            if seen:
+                raise ValueError(f"duplicate allow_implicit_invocation: {path}")
+            seen = True
+            value = stripped.partition(":")[2].strip()
+            if value == "true":
+                result = True
+            elif value == "false":
+                result = False
+            else:
+                raise ValueError(f"invalid allow_implicit_invocation {value!r}: {path}; use boolean true or false")
+            scalar_open = True
+    return result if seen else None
+
+
+def openai_yaml_state(skill_dir):
+    """Return (misplaced paths, canonical path) for openai.yaml below one skill."""
+    canonical = os.path.join(skill_dir, "agents", "openai.yaml")
+    found = []
+    for root, _, files in os.walk(skill_dir):
+        if "openai.yaml" in files:
+            found.append(os.path.join(root, "openai.yaml"))
+    misplaced = [path for path in found if path != canonical]
+    return sorted(misplaced), canonical
 
 
 def first_sentence(desc, limit=180):
@@ -288,8 +416,24 @@ def load_catalog():
         errors.append(f"skills in wrong ownership root: {sorted(wrong_root)}")
 
     meta = {d: frontmatter(os.path.join(p, "SKILL.md")) for d, p in on_disk.items()}
+    for directory, skill_dir in on_disk.items():
+        relative_dir = os.path.relpath(skill_dir, REPO).replace(os.sep, "/")
+        misplaced, canonical = openai_yaml_state(skill_dir)
+        if misplaced:
+            rel = [os.path.relpath(path, REPO).replace(os.sep, "/") for path in misplaced]
+            errors.append(f"misplaced openai.yaml for {relative_dir}: {rel}")
+        policy_path = canonical if os.path.isfile(canonical) else None
+        policy = openai_invocation_policy(policy_path) if policy_path else None
+        user_invoked = meta[directory][2]
+        if user_invoked and policy_path is None:
+            errors.append(f"user-invoked skill missing OpenAI invocation policy: {relative_dir}")
+        elif user_invoked and policy is not False:
+            errors.append(f"user-invoked skill requires allow_implicit_invocation: false: {relative_dir}")
+        elif not user_invoked and policy is False:
+            errors.append(f"model-invoked skill has allow_implicit_invocation: false: {relative_dir}")
+
     names = {}
-    for directory, (name, description) in meta.items():
+    for directory, (name, description, _) in meta.items():
         path = os.path.relpath(os.path.join(on_disk[directory], "SKILL.md"), REPO)
         if not name or not name.strip():
             errors.append(f"missing name: {path}")
@@ -316,6 +460,7 @@ def load_catalog():
             "section": section,
             "group": group,
             "authored": directory in MY_SKILLS,
+            "invocation": "user" if meta[directory][2] else "model",
         }
         for section, group, _, directories in GROUPS
         for directory in sorted(directories)
@@ -329,7 +474,9 @@ def main():
         print(f"ERROR {error}", file=sys.stderr)
         return 1
     meta = {
-        os.path.basename(os.path.dirname(skill["path"])): (skill["name"], skill["description"])
+        os.path.basename(os.path.dirname(skill["path"])): (
+            skill["name"], skill["description"], skill["invocation"]
+        )
         for skill in catalog
     }
 
@@ -390,13 +537,13 @@ def main():
                 continue
             count = len(skills)
             lines += [f"### {title} <sub>({count})</sub>", "", desc, "",
-                      "| Skill | What it does |", "|---|---|"]
+                      "| Skill | What it does | Invocation |", "|---|---|---|"]
             for s in sorted(skills):
-                name, d = meta[s]
+                name, d, invocation = meta[s]
                 blurb = first_sentence(d).replace("|", "\\|")
                 label = f"`{name}`" if name == s else f"`{name}` <sub>(dir `{s}`)</sub>"
                 root = "my-skills" if s in MY_SKILLS else "skills"
-                lines.append(f"| [{label}]({root}/{s}/SKILL.md) | {blurb} |")
+                lines.append(f"| [{label}]({root}/{s}/SKILL.md) | {blurb} | {invocation} |")
             lines.append("")
 
     with open(os.path.join(REPO, "SKILLS.md"), "w") as f:

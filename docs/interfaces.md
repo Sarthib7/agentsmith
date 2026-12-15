@@ -21,10 +21,15 @@ Return a list of dictionaries, one per skill:
     "section": "coding",
     "group": "Review and verification",
     "authored": True,
+    "invocation": "model",
 }
 ```
 
-Validation must finish before writing outputs. Missing names, missing descriptions, duplicate declared names, missing groups, and incorrect ownership roots are errors.
+`invocation` is `user` when the skill frontmatter contains `disable-model-invocation: true`. Otherwise it is `model`. The frontmatter key is the canonical source bit. Only the human can invoke a user-invoked skill. Another skill must not invoke it; it must tell the human the exact skill to invoke. `agents/openai.yaml` is the projected OpenAI metadata file. A user-invoked skill must have `agents/openai.yaml` with `policy.allow_implicit_invocation: false`. A model-invoked skill must not carry that false policy. The accepted metadata subset is strict: exact unquoted keys, a direct child key, and unquoted lowercase booleans. Noncanonical YAML forms are errors rather than ignored input. An `openai.yaml` outside the `agents/` subdirectory is invalid.
+
+Validation must finish before writing outputs. Missing names, missing descriptions, duplicate declared names, missing groups, incorrect ownership roots, misplaced OpenAI metadata, and invocation metadata mismatches are errors.
+
+`SKILLS.md` exposes the invocation class for every skill. `skills.sh.json` does not carry the field because support for it in that schema is not verified. This contract validates repository metadata only. It does not prove runtime invocation enforcement in Claude, Codex, Cursor, or OMP.
 
 ## Website template
 

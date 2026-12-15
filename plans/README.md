@@ -41,8 +41,8 @@ Status values: TODO, IN PROGRESS, DONE, BLOCKED, or REJECTED. Executors update o
 
 | Plan | Title | Priority | Effort | Depends on | Status |
 |---|---|---|---|---|---|
-| 001 | Strip imported telemetry | P1 | M | none | TODO |
-| 002 | Skill invocation contract | P1 | M | 001 | TODO |
+| 001 | Strip imported telemetry | P1 | M | none | DONE |
+| 002 | Skill invocation contract | P1 | M | 001 | DONE |
 | 003 | OMP model roles and reasoning budgets | P1 | M | 001 | TODO |
 | 004 | Neutral core plugin packages | P2 | M | 001, 002 | TODO |
 | 005 | Lifecycle router and worker contract | P2 | M | 002 | TODO |
