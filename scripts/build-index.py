@@ -54,6 +54,25 @@ GROUPS = [
      "Writing and maintaining skills themselves.",
      ["skill-creator", "write-a-skill", "setup-matt-pocock-skills", "writing-for-agents"]),
 
+    ("rules", "pstack mode and help",
+     "Lauren Tan's poteto-mode entrypoint, setup, and help. Collected from cursor/plugins/pstack.",
+     ["poteto-mode", "poteto-help", "setup-pstack"]),
+
+    ("rules", "pstack principles",
+     "Named principles that poteto-mode cites. Collected from cursor/plugins/pstack.",
+     ["principle-attack-the-premise", "principle-boundary-discipline", "principle-build-the-lever",
+      "principle-encode-lessons-in-structure", "principle-exhaust-the-design-space",
+      "principle-experience-first", "principle-explain-the-number", "principle-fix-root-causes",
+      "principle-foundational-thinking", "principle-guard-the-context-window",
+      "principle-laziness-protocol", "principle-make-operations-idempotent",
+      "principle-migrate-callers-then-delete-legacy-apis", "principle-minimize-reader-load",
+      "principle-model-the-domain", "principle-never-block-on-the-human",
+      "principle-outcome-oriented-execution", "principle-prove-it-works",
+      "principle-redesign-from-first-principles",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units", "principle-subtract-before-you-add",
+      "principle-test-behavior-not-implementation", "principle-type-system-discipline"]),
+
     # ---- coding ----
     # `spec-build` is the `build` skill. The skills CLI skips nested dirs literally
     # named `build` (treats them as build output), so the dir is renamed and the
@@ -71,7 +90,17 @@ GROUPS = [
 
     ("coding", "Architecture and domain modeling",
      "Design module interfaces and define the language used in a codebase.",
-     ["codebase-design", "domain-modeling", "setup-ts-deep-modules"]),
+     ["codebase-design", "domain-modeling", "setup-ts-deep-modules", "architect",
+      "typescript-best-practices"]),
+
+    ("coding", "pstack investigation and review",
+     "How/why probes, blast-radius, interrogation, and parallel review. Collected from cursor/plugins/pstack.",
+     ["how", "why", "blast-radius", "interrogate", "arena", "swarm", "figure-it-out",
+      "show-me-your-work", "reflect", "reframe", "correct", "sharpen", "recall",
+      "benchmark-checklist", "statechart", "automate-me", "in-your-own-words",
+      "create-verification-skill", "maintain-verification-skill",
+      "create-formal-verification-skill", "maintain-formal-verification-skill",
+      "make-bot-ui", "ketchup", "ketchup-video", "bro", "no-comments"]),
 
     ("coding", "Planning and issue tracking",
      "Stress-testing a plan before writing code, then turning it into trackable work.",
@@ -136,7 +165,7 @@ GROUPS = [
 
     ("writing", "De-slopping",
      "The detector and the rewriter. Run on anything that ships.",
-     ["avoid-ai-writing", "humanizer"]),
+     ["avoid-ai-writing", "humanizer", "unslop", "no-prose", "technical-writing"]),
 
     # ---- product ----
     ("product", "Validation",

@@ -72,6 +72,45 @@
       ]
     },
     {
+      "title": "Agent setup \u00b7 pstack mode and help",
+      "description": "Lauren Tan's poteto-mode entrypoint, setup, and help. Collected from cursor/plugins/pstack.",
+      "skills": [
+        "poteto-help",
+        "poteto-mode",
+        "setup-pstack"
+      ]
+    },
+    {
+      "title": "Agent setup \u00b7 pstack principles",
+      "description": "Named principles that poteto-mode cites. Collected from cursor/plugins/pstack.",
+      "skills": [
+        "principle-attack-the-premise",
+        "principle-boundary-discipline",
+        "principle-build-the-lever",
+        "principle-encode-lessons-in-structure",
+        "principle-exhaust-the-design-space",
+        "principle-experience-first",
+        "principle-explain-the-number",
+        "principle-fix-root-causes",
+        "principle-foundational-thinking",
+        "principle-guard-the-context-window",
+        "principle-laziness-protocol",
+        "principle-make-operations-idempotent",
+        "principle-migrate-callers-then-delete-legacy-apis",
+        "principle-minimize-reader-load",
+        "principle-model-the-domain",
+        "principle-never-block-on-the-human",
+        "principle-outcome-oriented-execution",
+        "principle-prove-it-works",
+        "principle-redesign-from-first-principles",
+        "principle-separate-before-serializing-shared-state",
+        "principle-sequence-verifiable-units",
+        "principle-subtract-before-you-add",
+        "principle-test-behavior-not-implementation",
+        "principle-type-system-discipline"
+      ]
+    },
+    {
       "title": "Coding \u00b7 Spec-driven development",
       "description": "SPEC.md as source of truth: distill it, build against it, check drift, feed every bug back in.",
       "skills": [
@@ -110,9 +149,43 @@
       "title": "Coding \u00b7 Architecture and domain modeling",
       "description": "Design module interfaces and define the language used in a codebase.",
       "skills": [
+        "architect",
         "codebase-design",
         "domain-modeling",
-        "setup-ts-deep-modules"
+        "setup-ts-deep-modules",
+        "typescript-best-practices"
+      ]
+    },
+    {
+      "title": "Coding \u00b7 pstack investigation and review",
+      "description": "How/why probes, blast-radius, interrogation, and parallel review. Collected from cursor/plugins/pstack.",
+      "skills": [
+        "arena",
+        "automate-me",
+        "benchmark-checklist",
+        "blast-radius",
+        "bro",
+        "correct",
+        "create-formal-verification-skill",
+        "create-verification-skill",
+        "figure-it-out",
+        "how",
+        "in-your-own-words",
+        "interrogate",
+        "ketchup",
+        "ketchup-video",
+        "maintain-formal-verification-skill",
+        "maintain-verification-skill",
+        "make-bot-ui",
+        "no-comments",
+        "recall",
+        "reflect",
+        "reframe",
+        "sharpen",
+        "show-me-your-work",
+        "statechart",
+        "swarm",
+        "why"
       ]
     },
     {
@@ -273,7 +346,10 @@
       "description": "The detector and the rewriter. Run on anything that ships.",
       "skills": [
         "avoid-ai-writing",
-        "humanizer"
+        "humanizer",
+        "no-prose",
+        "technical-writing",
+        "unslop"
       ]
     },
     {
