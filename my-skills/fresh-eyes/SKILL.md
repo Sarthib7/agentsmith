@@ -37,7 +37,9 @@ say so explicitly, or it will invent a story to be useful.
 ### Refute — for an artifact
 
 Use before merging anything security-sensitive, or any code you believe is
-correct.
+correct. Also use when the pasteable self-review prompt in
+[coding prompts](../../workflows/coding-prompts.md) item 5 needs a cold second
+pass.
 
 Say plainly: *the author believes this is correct; assume they are wrong
 somewhere.* Name the specific attack surface — do not just say "review this".

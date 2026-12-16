@@ -2,6 +2,8 @@
 
 - [Agentic engineering repository protocol](~/.agents/workflows/agentic-engineering.md): read this workflow when two or more agents work on one repository outcome.
 - [Agent orchestration](~/.agents/workflows/orchestration.md): how delegation and parallel agents run in this setup, with equivalents for other harnesses.
+- [Coding prompts](~/.agents/workflows/coding-prompts.md): seven pasteable prompts that steer existing skills and rules. Prefer them with concrete context (failing test, last diff, invariants that must not change).
+- [Trusted agent SDLC](~/.agents/workflows/trusted-agent-sdlc.md): shape the codebase agents inherit, give them verification paths, prefer mechanical checks over line-by-line review, and decide when a human still judges evidence.
 
 # Model rule (set 2026-08-26)
 

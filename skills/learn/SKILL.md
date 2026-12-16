@@ -144,7 +144,7 @@ Key patterns, pitfalls, and preferences discovered during development.
 ```
 
 3. Use AskUserQuestion to ask: "Where should I put the exported learnings?"
-   - **A) Append to CLAUDE.md** — add the section at the end of the project's CLAUDE.md
+   - **A) Append to CLAUDE.md / AGENTS.md**: only durable, high-confidence lines; keep the file short and prune stale entries in the same edit (see [AGENTS.md hygiene](../../AGENTS.md#agentsmd-hygiene) and [coding prompts](../../workflows/coding-prompts.md) item 7)
    - **B) Save to `.superstack/learnings-export.md`** — standalone file
    - **C) Print only** — display without saving
 

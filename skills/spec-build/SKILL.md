@@ -33,7 +33,7 @@ Native plan mode. For chosen task(s):
 4. List tests to add or update (one per invariant touched).
 5. Name verification command (test, build, lint).
 
-Show plan. Wait for user OK unless auto mode.
+Show plan. Wait for user OK unless auto mode. Pasteable prompts for plan-only and file-list turns: [coding prompts](../../workflows/coding-prompts.md) items 3 and 4.
 
 ## EXECUTE
 

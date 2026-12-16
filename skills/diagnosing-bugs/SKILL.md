@@ -7,6 +7,8 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
+**Root cause before edits.** Do not change production code until you can state the cause in three lines (what fails, why, and the smallest proof). Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 1. Prefer a verification path the agent can run without a human as the interface; see [trusted agent SDLC](../../workflows/trusted-agent-sdlc.md).
+
 When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
 ## Redact
@@ -136,3 +138,4 @@ Required before declaring done:
 - [ ] All `[DEBUG-...]` instrumentation removed (`grep` the prefix)
 - [ ] Throwaway prototypes deleted (or moved to a clearly-marked debug location)
 - [ ] The hypothesis that turned out correct is stated in the commit / PR message, so the next debugger learns
+- [ ] If an agent (or earlier code) copied a bad example into this bug: fix or remove that example, and prefer a lint/test/CI check so the pattern cannot return ([trusted agent SDLC](../../workflows/trusted-agent-sdlc.md))
