@@ -7,6 +7,8 @@ description: Disciplined diagnosis loop for hard bugs and performance regression
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
+**Root cause before edits.** Do not change production code until you can state the cause in three lines (what fails, why, and the smallest proof). Prefer [`diagnosing-bugs`](../diagnosing-bugs/SKILL.md) when both skills match. Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 1.
+
 When exploring the codebase, use the project's domain glossary to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
 ## Phase 1 — Build a feedback loop

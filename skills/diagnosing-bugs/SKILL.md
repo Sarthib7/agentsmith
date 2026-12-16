@@ -7,6 +7,8 @@ description: Diagnosis loop for hard bugs and performance regressions. Use when 
 
 A discipline for hard bugs. Skip phases only when explicitly justified.
 
+**Root cause before edits.** Do not change production code until you can state the cause in three lines (what fails, why, and the smallest proof). Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 1.
+
 When exploring the codebase, read `CONTEXT.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
 ## Redact

@@ -34,5 +34,7 @@ When the shape of that interface is itself in question (how deep the module is, 
 ## Rules of the loop
 
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
+- **Bugs start red.** For a bug fix, the first test must reproduce the bug and fail for that reason. Then make it pass. Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 2. After green, run [`prove-it`](../../my-skills/prove-it/SKILL.md) so the test can still go red when the fix is removed.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
+- **Behavior-preserving refactors.** When the ask is reshape without changing behavior: keep existing seam tests green, avoid widening scope, and run the suite after the edit. Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 6.

@@ -9,7 +9,7 @@ Keep each change limited to the part of the agent setup you want to improve.
 | Change | Source and contribution route |
 |---|---|
 | Rules | Propose wording against [rules/AGENTS.md](rules/AGENTS.md). The source owner regenerates this snapshot. |
-| Workflows | Edit [orchestration](workflows/orchestration.md) or the [repository protocol](workflows/agentic-engineering.md). Keep their responsibilities distinct. |
+| Workflows | Edit [orchestration](workflows/orchestration.md), the [repository protocol](workflows/agentic-engineering.md), or [coding prompts](workflows/coding-prompts.md). Keep their responsibilities distinct. |
 | Harness configuration | Update the [OMP example](rules/omp-config.example.yml) or [Claude Code example](rules/settings.example.json). Record what you checked and remove private values. |
 | Skills | Follow the ownership and catalog steps below. |
 

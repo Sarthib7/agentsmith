@@ -45,6 +45,16 @@ Keep plugin-only agents, commands, hooks, and manifests under `plugin/`. Skills 
 
 - [Agentic engineering repository protocol](workflows/agentic-engineering.md): read this workflow when two or more agents work on one repository outcome.
 - [Harness experiment](workflows/harness-experiment.md): use only after an explicit user request; repeated failures or competing approaches may prompt a suggestion, not a run.
+- [Coding prompts](workflows/coding-prompts.md): seven pasteable prompts that steer existing skills and rules (root cause, failing test, plan gate, file list, self-review, safe refactor, AGENTS.md learning).
+
+## AGENTS.md hygiene
+
+When asked to record a learning in this file (or any repository `AGENTS.md`):
+
+- Append only durable facts: conventions, gotchas, invariants, and pointers that stay true across sessions.
+- Keep the file short. Prefer one line per fact. Link out instead of restating a skill or workflow.
+- Prune stale lines when you add related ones. Session notes, one-off paths, and fixed bugs do not belong here.
+- Prefer updating an existing line over adding a near-duplicate.
 
 ## Verification
 

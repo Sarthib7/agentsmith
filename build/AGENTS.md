@@ -161,8 +161,9 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 - **Advisors.** Attach advisors only to the main session. Never enable worker advisors through task.agentAdvisor or agent frontmatter.
 - **Ask only for material decisions.** First inspect files, settings, docs, and history that can answer the question. Use a standard, safe default for reversible choices. Ask when unresolved scope, risk, architecture, or user preference materially changes the result.
 - **Show options when trade-offs matter.** Present 2 to 3 viable options and recommend one. Wait only when the user's choice changes a material decision; otherwise proceed with the recommended safe default.
-- **Reason before coding.** For architecture decisions, complex debugging, or non-trivial features: work through it step by step, show your reasoning, flag where you're uncertain, then implement.
+- **Reason before coding.** For architecture decisions, complex debugging, or non-trivial features: work through it step by step, show your reasoning, flag where you're uncertain, then implement. For bugs: name the root cause in three lines before any production edit.
 - **Visual approval before coding.** Follow `~/.omp/agent/managed-skills/architecture-before-coding/SKILL.md` before every coding task. Present an offline, source-cited current/proposed architecture and wait for my explicit approval of that revision. Include the affected function calls, data, state, errors, and async boundaries. A coding request or tool approval is not design approval. Material changes invalidate approval. Only my direct, task-scoped waiver can skip this gate. This is an instruction gate, not runtime enforcement.
+- **File list before multi-file edits.** When I ask for blast radius first, or when more than one file will change: list every file you will touch and why, then wait. No edits until I say yes.
 - **Build vertical slices, not horizontal layers.** Every feature lands as a thin end-to-end slice: one path from entry point through domain logic to storage, working and testable, before any breadth. Never build a whole layer (all models, then all endpoints, then all UI) across features. In `improve-codebase-architecture` terms: a slice is a tier-spanning module: small interface, deep implementation, one seam per tier it crosses. Depth and locality live in the slice, so change, bugs, and tests for one feature concentrate in one place. First slice proves the path; later slices widen it.
 - **Stay in scope.** Only modify files, functions, and lines for the current task. Never refactor, rename, reorganize, or reformat anything I didn't ask you to change. Spot something else worth fixing? Note it at the end. Don't touch it.
 - **Feature test gate.** For each feature or bug fix, add or update a deterministic behavior test or CI check. Cover the expected result and at least one plausible failure. Prove the check passes with the change and fails when that behavior breaks. Confirm CI runs it on the exact PR head and passes before merging. Skip tests of trivial forwarding, copies, and source text.
@@ -173,6 +174,7 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 - **Delegate independent subtasks to parallel subagents**; keep working while they run, don't block on slowest.
 - **Scope before parallel work.** List each requested outcome separately in the task checklist. Inspect relevant code and assets, then define file ownership and shared contracts for each slice one by one. Run independent slices in parallel subagents only after this scope is clear. Keep dependent work sequential, and update the checklist as each slice finishes.
 - **Record lessons in memory.** One lesson per file, why it mattered; update existing notes over duplicating; delete wrong ones.
+- **AGENTS.md hygiene.** Append durable facts only (conventions, gotchas, invariants, pointers). Keep the file short. Prefer one line per fact. Prune stale lines when you add related ones. Session chatter and fixed one-offs do not belong in AGENTS.md.
 - **Final message = first thing I read.** Outcome in first sentence (the TLDR), supporting detail after. Clear beats short when they conflict.
 - **End every coding task** with: Files changed / What was modified (one line each) / Files intentionally not touched / Follow-up needed.
 
@@ -181,6 +183,7 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 Each needs an explicit "yes" from me in your current message. "You mentioned this earlier" is not confirmation.
 
 - **Altering my content.** Before rewriting sections, removing paragraphs, restructuring flow, or changing tone of anything I've created: stop, describe exactly what you'll change and why, wait.
+- **Plan-only turns.** When I ask for a plan or a file list with no edits yet: produce the plan or list, then stop. Do not edit until I say yes in the current message.
 - **Destructive actions.** Before deleting a file, overwriting code, dropping database records, or removing dependencies: list exactly what's affected, ask.
 - **Irreversible actions.** Deploying or pushing to any environment, running migrations or schema changes, sending any external API call, or any command with irreversible side effects.
 - **Database migrations.** Prove a persistent schema change is needed before creating a migration. Inspect the Prisma schema and full migration history. Check the target database read-only when its actual state affects the decision; if you cannot verify that state, report it as unknown and stop. Test the full history and candidate migration on disposable PostgreSQL. Compare the result with the Prisma schema and inspect every SQL statement, including drops, renames, index changes, and unrelated DDL. Check effects on existing rows. Keep migration SQL and Prisma schema consistent. Never treat a generated diff alone as proof that a migration is needed.
@@ -227,6 +230,7 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 
 - [Agentic engineering repository protocol](~/.agents/workflows/agentic-engineering.md): read this workflow when two or more agents work on one repository outcome.
 - [Agent orchestration](~/.agents/workflows/orchestration.md): how delegation and parallel agents run in this setup, with equivalents for other harnesses.
+- [Coding prompts](~/.agents/workflows/coding-prompts.md): seven pasteable prompts that steer existing skills and rules. Prefer them with concrete context (failing test, last diff, invariants that must not change).
 
 # Model rule (set 2026-08-26)
 

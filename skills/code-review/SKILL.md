@@ -10,6 +10,8 @@ Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
 
 Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings.
 
+**Self-review stance.** When reviewing your own last diff, assume a senior reviewer who wants a reason to reject it. Prefer concrete failure modes over praise. Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 5. For a cold second pass with no author context, use [`fresh-eyes`](../../my-skills/fresh-eyes/SKILL.md) in refute mode.
+
 The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
