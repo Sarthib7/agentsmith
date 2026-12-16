@@ -80,3 +80,5 @@ Give the agent concrete anchors whenever you have them:
 - Do not paste all seven at once. One prompt per turn keeps the agent on one job.
 - Do not grow AGENTS.md with session chatter. Short, durable facts only; prune stale lines.
 - Do not treat a green suite as proof without a failing case. See `prove-it`.
+
+For redesigning how the team trusts agent-written code (codebase memory, verification paths, mechanical checks, when humans still review), see [trusted agent SDLC](trusted-agent-sdlc.md).

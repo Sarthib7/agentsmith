@@ -33,7 +33,7 @@ Oh My Pi (`omp`) is my primary harness. This repository records how I configure 
 |---|---|---|
 | Rules | Govern how agents work and when they need approval. | [Rules guide](rules/README.md), [rules snapshot](rules/AGENTS.md) |
 | Composition | Joins module fragments into one rules file per harness. | [Module registry](plugin/modules/), [compose contract](docs/interfaces.md) |
-| Workflows | Coordinate agents, compare task-local harness changes, and record decisions. | [Agent orchestration](workflows/orchestration.md), [repository protocol](workflows/agentic-engineering.md), [coding prompts](workflows/coding-prompts.md), [harness experiment](workflows/harness-experiment.md) |
+| Workflows | Coordinate agents, compare task-local harness changes, and record decisions. | [Agent orchestration](workflows/orchestration.md), [repository protocol](workflows/agentic-engineering.md), [coding prompts](workflows/coding-prompts.md), [trusted agent SDLC](workflows/trusted-agent-sdlc.md), [harness experiment](workflows/harness-experiment.md) |
 | OMP harness | Runs sessions and tool tasks with assigned model roles. | [OMP config example](rules/omp-config.example.yml), [operating workflow](workflows/orchestration.md) |
 | Skills | Provide instructions for specific tasks. | [Searchable catalog](https://sarthib7.github.io/agentsmith/skills.html), [GitHub index](SKILLS.md) |
 

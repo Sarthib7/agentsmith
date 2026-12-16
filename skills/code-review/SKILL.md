@@ -12,6 +12,8 @@ Both axes run as **parallel sub-agents** so they don't pollute each other's cont
 
 **Self-review stance.** When reviewing your own last diff, assume a senior reviewer who wants a reason to reject it. Prefer concrete failure modes over praise. Pasteable prompt: see [coding prompts](../../workflows/coding-prompts.md) item 5. For a cold second pass with no author context, use [`fresh-eyes`](../../my-skills/fresh-eyes/SKILL.md) in refute mode.
 
+**Evidence over line babysitting.** Prefer judging the agreed verification artifact (tests that can go red, traces, recordings, fixtures) alongside the diff. When a recurring mistake appears, find what the agent copied and recommend fixing that example or adding a mechanical check, not only a review comment. See [trusted agent SDLC](../../workflows/trusted-agent-sdlc.md).
+
 The issue tracker should have been provided to you. If `docs/agents/issue-tracker.md` is missing, tell the user to run `/setup-matt-pocock-skills`.
 
 ## Process
