@@ -57,7 +57,7 @@ Three read-only advisors watch the main session. `astra` checks correctness, inv
 
 ## Work pattern
 
-1. The lead plans and fixes the contracts. Steering messages reach a running agent one at a time.
+1. The lead plans and fixes the contracts. Queued steering messages reach a running agent at one boundary (`steeringMode: all`), so corrections sent close together never act on stale instructions.
 2. Every delegated item starts a fresh agent, so no slice inherits another's context.
 3. Builders prove a failing-first test in their own worktree. Testers and verifiers run the real thing and mark what they observed versus inferred.
 4. The lead validates once on the merged state. Sharpshooter memory keeps decisions across sessions, and autolearn is on.

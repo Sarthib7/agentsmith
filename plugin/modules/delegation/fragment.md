@@ -21,6 +21,7 @@
 - This rule overrides the earlier Luna, Sonnet, Haiku, Opus, Grok, and MiniMax subagent guidance. It does not change the main-session model.
 - If the harness cannot run the selected subscription model, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.
 - **Briefs carry the contract.** Every delegated task uses the template in `~/.agents/workflows/delegation-brief.md`: requirement, path from now to done, pass criteria as runnable commands, and the question-back protocol. A brief with no pass criteria is not delegated.
+- **Reports are structured.** Every subagent report carries its format, its word cap, and provenance markers. The brief's Report section is the contract; a prose recap without results gets sent back.
 
 ## Parallel lanes (worktree isolation)
 

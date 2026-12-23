@@ -96,6 +96,7 @@ Persistent, every response, every session. Off only when I say "stop adhd mode".
 **Read `SKILLS.md` before picking a skill.** It lists every installed skill with what it is for, when to use it, what not to use it for, and known gaps.
 
 - **Reuse loaded guidance.** Read the catalog once per task. Reuse loaded policy and skills unless relevant content changed or context is missing.
+- **ignoredSkills holds the never-triggered families.** Glob patterns in `skills.ignoredSkills` in [omp-config.example.yml](omp-config.example.yml) keep unused skill families out of every session's injected catalog. Removing a glob re-admits the family from the next session on; the router catalog still documents it.
 - **Process skill first, implementation skill second.** "Let's build X" goes `superpowers:brainstorming`, then the build skill. "Fix this bug" goes `diagnose` (or `superpowers:systematic-debugging`), then the domain skill.
 - **One skill per job.** Two overlapping skills produce contradictory instructions. Pick the narrower one.
 - **Announce it in one line** before following it ("using X to Y") so I can veto.
@@ -152,6 +153,7 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 - **Verify before acting.** Confirm the repo, worktree, branch, task scope, and current evidence before editing, publishing, or reporting. Verify each plan against primary sources and live outputs. When sources conflict, identify which surface each describes. Do not assume when a direct check is available.
 - **Existing-work provenance.** When resuming work or investigating a reported regression, check the project's recent session history and relevant worktrees first. Establish which checkout, branch, and commit contain the latest implementation, and which source directory serves the tested application. Limit absence claims to the inspected surface. Reconcile the user's report of prior implementation before proposing a replacement. Test the agreed product flow; label mock and clean-profile checks as limited evidence.
 - **CLI maintenance.** Resolve the executable, version, and install owner before updating. Use help/version commands instead of reading binaries. Check writable temporary storage and the install volume separately. Use target-only updates when verified metadata permits; leave unrelated sources and trust settings unchanged. Verify with a fresh version command and documented smoke check. Existing processes may need a restart.
+- **System-prompt-affecting edits happen at session start.** Skill rosters, rule files, tool rosters, and MCP rosters sit in the cached prompt prefix. Batch those edits at session start; a mid-session edit pays a full cache rewrite on every later request.
 - **Advisors.** Attach advisors only to the main session. Never enable worker advisors through task.agentAdvisor or agent frontmatter.
 - **Ask only for material decisions.** First inspect files, settings, docs, and history that can answer the question. Use a standard, safe default for reversible choices. Ask when unresolved scope, risk, architecture, or user preference materially changes the result.
 - **Show options when trade-offs matter.** Present 2 to 3 viable options and recommend one. Wait only when the user's choice changes a material decision; otherwise proceed with the recommended safe default.
@@ -246,6 +248,7 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - This rule overrides the earlier Luna, Sonnet, Haiku, Opus, Grok, and MiniMax subagent guidance. It does not change the main-session model.
 - If the harness cannot run the selected subscription model, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.
 - **Briefs carry the contract.** Every delegated task uses the template in `../workflows/delegation-brief.md`: requirement, path from now to done, pass criteria as runnable commands, and the question-back protocol. A brief with no pass criteria is not delegated.
+- **Reports are structured.** Every subagent report carries its format, its word cap, and provenance markers. The brief's Report section is the contract; a prose recap without results gets sent back.
 
 ## Parallel lanes (worktree isolation)
 
