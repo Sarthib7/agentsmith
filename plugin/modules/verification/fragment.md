@@ -1,15 +1,6 @@
 # Written records: provable facts only
 
-Applies to every durable artifact: handoff notes, audit docs, memory files, task descriptions, ADRs, READMEs, PR bodies, issue bodies, commit messages. Chat can be exploratory; anything written down cannot.
-
-- **Tag every claim with provenance as a trailing marker.** One symbol at the end of the sentence, never a leading bold tag: `*` = verified (I ran it in this session and saw the output), `†` = reported (a subagent, teammate, issue, PR body, or comment said so and I have not confirmed), `‡` = inferred (I reasoned it from something else). Durable artifacts open with a one-line legend of the three markers. Untagged reads as verified, so an untagged guess is a lie in the record.
-- **Quote the evidence, don't summarize it.** A `file:line`, the verbatim command output, the actual status code. "Tests pass" is not evidence; `1234 passed, 1 skipped` is. "The endpoint is gated" is not evidence; `403 {"detail":"Scope required: ..."}` is.
-- **A green test suite proves the tests pass, nothing more.** Before writing that a fix works, revert only the source, keep the tests, and confirm a NON-ZERO collected count fails. Zero collected tests print no failures and look identical to a pass.
-- **Name the method's blind spot next to the number.** Top-k similarity search cannot enumerate a corpus. A capped endpoint returns a floor, not a total. A grep for `x.y` misses `(x || {}).y`. If the method cannot see something, say so where the figure appears, not in a footnote.
-- **Distinguish what a field attests from what its name implies.** A counter named `documents` may be a rollup of tracked sources. A `last_synced_at` may record the decision to sync, not a successful write. Check what computes it before citing it.
-- **Write the correction, don't silently overwrite.** When a record turns out wrong, state that it was wrong and why the earlier method misled. A doc that quietly changes its mind teaches nothing and invites the same error.
-- **Absence of evidence is not evidence.** No error in the logs, no hits in a search, an empty response: each has at least one boring explanation (wrong query, wrong path, feature never ran). Say "not determined" rather than converting silence into a finding.
-- **Reconstruct the disagreement before overruling it.** When a subagent, teammate, or issue comment contradicts me, they measured something real. Find which path, ref, or binary they were on. "Both right about different surfaces" is a common and valid verdict; declaring them wrong destroys a real finding.
+Applies to every durable artifact: handoff notes, audit docs, memory files, task descriptions, ADRs, READMEs, PR bodies, issue bodies, commit messages. The full rule set (provenance markers, quoting evidence, naming blind spots, corrections, absence of evidence, reconstructing disagreements) lives in [written-records.md](~/.agents/workflows/written-records.md); load it before writing any durable artifact. Untagged reads as verified, so an untagged guess is a lie in the record.
 
 # Default behaviors
 
