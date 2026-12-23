@@ -2,22 +2,16 @@
 # Source of truth for the OMP role mapping that ~/omp-config/config.yml uses.
 # Machine keys (theme, providers, skills paths) stay in the live file.
 modelRoles:
-  advisor: anthropic/claude-sonnet-5
-  vision: anthropic/claude-fable-5:max
-  plan: anthropic/claude-opus-4-8:xhigh
-  designer: anthropic/claude-fable-5:max
-  commit: anthropic/claude-opus-4-8:max
-  tiny: anthropic/claude-opus-4-8
-  task: openai-codex/gpt-6-luna:max
-  smol: xai-oauth/grok-4.6
-  default: xai-oauth/grok-4.7
+  advisor: alibaba-token-plan/qwen4-max:xhigh
+  vision: alibaba-token-plan/qwen3.8-max
+  plan: alibaba-token-plan/qwen4-max:xhigh
+  designer: alibaba-token-plan/qwen4-max:xhigh
+  commit: alibaba-token-plan/qwen3.8-max:medium
+  tiny: alibaba-token-plan/qwen3.8-flash:high
+  task: alibaba-token-plan/qwen3.8-max:medium
+  smol: alibaba-token-plan/qwen3.8-flash:high
+  default: alibaba-token-plan/qwen4-max:xhigh
 
 task:
   agentModelOverrides:
-    reviewer: openai-codex/gpt-6-luna:max
-    scout: openai-codex/gpt-6-luna:max
-    security-reviewer: openai-codex/gpt-6-luna:max
-    sonic: openai-codex/gpt-6-luna:max
-    task: openai-codex/gpt-6-luna:max
-    sonnet-builder: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
-    sonnet-tester: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
+    security-reviewer: alibaba-token-plan/deepseek-v4.1-flash-1214:max

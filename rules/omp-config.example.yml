@@ -3,36 +3,30 @@
 # in this setup. On a default OMP install, edit ~/.omp/agent/config.yml directly.
 # Contents: Oh My Pi model roles and work style.
 # The role-to-model mapping is the part workflows/orchestration.md relies on.
-# VERIFIED 2026-12-14: the 16 composed role entries match the local source.
+# VERIFIED 2026-12-23: the composed role entries match the local source.
 # Other exported fields are an illustrative snapshot, not a live drift check.
 # Left out on purpose: UI theme and status line, credentials, local permissions
 # and consent flags, and provider controls unrelated to the workflow.
 # Provider and model IDs mirror the live snapshot. Replace them with IDs
 # available in your own OMP configuration.
 modelRoles:
-  advisor: anthropic/claude-sonnet-5
-  default: xai-oauth/grok-4.7
-  vision: anthropic/claude-fable-5:max
-  plan: anthropic/claude-opus-4-8:xhigh
-  designer: anthropic/claude-fable-5:max
-  commit: anthropic/claude-opus-4-8:max
-  tiny: anthropic/claude-opus-4-8
-  task: openai-codex/gpt-6-luna:max
-  smol: xai-oauth/grok-4.6
+  advisor: alibaba-token-plan/qwen4-max:xhigh
+  default: alibaba-token-plan/qwen4-max:xhigh
+  vision: alibaba-token-plan/qwen3.8-max
+  plan: alibaba-token-plan/qwen4-max:xhigh
+  designer: alibaba-token-plan/qwen4-max:xhigh
+  commit: alibaba-token-plan/qwen3.8-max:medium
+  tiny: alibaba-token-plan/qwen3.8-flash:high
+  task: alibaba-token-plan/qwen3.8-max:medium
+  smol: alibaba-token-plan/qwen3.8-flash:high
 defaultThinkingLevel: auto
 extendedContext: true
 task:
   maxEffort: max
   isolation:
-    enabled: false
+    enabled: true
   agentModelOverrides:
-    reviewer: openai-codex/gpt-6-luna:max
-    scout: openai-codex/gpt-6-luna:max
-    security-reviewer: openai-codex/gpt-6-luna:max
-    sonic: openai-codex/gpt-6-luna:max
-    task: openai-codex/gpt-6-luna:max
-    sonnet-builder: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
-    sonnet-tester: vercel-ai-gateway/minimax/minimax-m3.1-flash:xhigh
+    security-reviewer: alibaba-token-plan/deepseek-v4.1-flash-1214:max
 
 # Work style. See workflows/orchestration.md for how these play out.
 steeringMode: one-at-a-time   # one steering message at a time while the agent works
@@ -48,8 +42,9 @@ autolearn:
 
 # Advisors. The per-advisor roles live in omp-advisors.example.yml.
 # Advisors attach to the main session only, never to subagents or tasks.
+# Disabled 2026-12-23 with the move to subscription-only routing.
 advisor:
-  enabled: true
+  enabled: false
   maxNotesPerUpdate: 4
   immuneTurns: 3
   syncBacklog: "off"
