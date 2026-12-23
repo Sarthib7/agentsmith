@@ -13,6 +13,7 @@ SOURCE_URL = "https://github.com/Sarthib7/agentsmith/blob/main/"
 DIAGRAMS = (
     "system-overview",
     "worker-farms",
+    "parallel-lanes",
     "configuration-flow",
     "approval-flow",
     "site-build",

@@ -61,6 +61,7 @@ Three read-only advisors watch the main session. `astra` checks correctness, inv
 2. Every delegated item starts a fresh agent, so no slice inherits another's context.
 3. Builders prove a failing-first test in their own worktree. Testers and verifiers run the real thing and mark what they observed versus inferred.
 4. The lead validates once on the merged state. Sharpshooter memory keeps decisions across sessions, and autolearn is on.
+5. Parallel slices run as lanes: one owner, one branch, one worktree each (OMP `isolated: true`, or the `git-worktree-runner` skill outside OMP). The lead integrates lanes one at a time, gates once on the merged state, then removes each lane's worktree and branch.
 
 For an explicitly requested, bounded instruction comparison, use the [harness experiment guide](harness-experiment.md). A suggestion alone does not authorize an experiment.
 

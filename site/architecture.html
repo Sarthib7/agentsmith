@@ -85,6 +85,7 @@
           <li><a href="#workbench">Optional visual demo</a></li>
           <li><a href="#overview">Overview</a></li>
           <li><a href="#workers">Workers</a></li>
+          <li><a href="#lanes">Parallel lanes</a></li>
           <li><a href="#configuration">Configuration</a></li>
           <li><a href="#harness-experiment">Harness experiment guidance</a></li>
           <li><a href="#approvals">Approvals</a></li>
@@ -131,6 +132,21 @@
             </div>
             <p class="diagram-scroll-hint" id="workers-scroll-hint">Scroll horizontally to inspect the full diagram and read every label.</p>
             <figcaption id="workers-caption"><strong>Dispatch is not a containment guarantee.</strong> The source describes how a route is selected, not the isolation properties of the host. <a href="diagrams/worker-farms.svg">Open the full SVG <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </section>
+
+        <section class="architecture-section page-width" id="lanes" aria-labelledby="lanes-title">
+          <header class="architecture-section-heading"><h2 id="lanes-title">Parallel lanes</h2></header>
+          <div class="architecture-reading">
+            <p><strong>Observed source.</strong> OMP task isolation is enabled in this setup's config, and the isolation runner prepares a worktree per isolated spawn. Outside OMP, the <code>git-worktree-runner</code> skill creates the same lanes.</p>
+            <p><strong>Chosen policy.</strong> One owner, one branch, one worktree per slice. Contracts and file ownership are fixed before spawn. The parent integrates lanes one at a time, gates once on the merged state, then removes each lane.</p>
+          </div>
+          <figure class="architecture-figure">
+            <div class="diagram-scroll" role="region" tabindex="0" aria-labelledby="lanes-caption" aria-describedby="lanes-scroll-hint">
+              <img class="architecture-diagram" src="diagrams/parallel-lanes.svg" width="960" alt="A slice plan fans out into three worktree lanes, each with its own owner and branch, and the lanes converge on parent integration followed by lane cleanup." loading="lazy">
+            </div>
+            <p class="diagram-scroll-hint" id="lanes-scroll-hint">Scroll horizontally to inspect the full diagram and read every label.</p>
+            <figcaption id="lanes-caption"><strong>Lanes are policy, not containment.</strong> Worktrees share Git objects and refs; isolation covers working files, HEAD, and index only. <a href="diagrams/parallel-lanes.svg">Open the full SVG <span aria-hidden="true">↗</span></a></figcaption>
           </figure>
         </section>
 
