@@ -19,14 +19,7 @@ site = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(site)
 
 
-DIAGRAM_BASENAMES = (
-    "system-overview",
-    "worker-farms",
-    "configuration-flow",
-    "approval-flow",
-    "site-build",
-    "whole-architecture",
-)
+DIAGRAM_BASENAMES = tuple(site.DIAGRAMS)
 
 ANATOMY_VIEWS = ("workbench.html", "workbench-light.html")
 
