@@ -229,6 +229,7 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - [Agent orchestration](../workflows/orchestration.md): how delegation and parallel agents run in this setup, with equivalents for other harnesses.
 - [Coding prompts](../workflows/coding-prompts.md): seven pasteable prompts that steer existing skills and rules. Prefer them with concrete context (failing test, last diff, invariants that must not change).
 - [Trusted agent SDLC](../workflows/trusted-agent-sdlc.md): shape the codebase agents inherit, give them verification paths, prefer mechanical checks over line-by-line review, and decide when a human still judges evidence.
+- [Delegation brief](../workflows/delegation-brief.md): the contract template for every delegated slice: requirement, A-to-B path with evidence, runnable pass criteria, and the question-back protocol.
 
 # Model rule (set 2026-12-23)
 
@@ -244,6 +245,7 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - Subagents run on Qwen Cloud subscription models. The default worker selector is `alibaba-token-plan/qwen3.8-max:medium` through the task role; the orchestrator passes an explicit selector per spawn from the model rule map.
 - This rule overrides the earlier Luna, Sonnet, Haiku, Opus, Grok, and MiniMax subagent guidance. It does not change the main-session model.
 - If the harness cannot run the selected subscription model, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.
+- **Briefs carry the contract.** Every delegated task uses the template in `../workflows/delegation-brief.md`: requirement, path from now to done, pass criteria as runnable commands, and the question-back protocol. A brief with no pass criteria is not delegated.
 
 ## Parallel lanes (worktree isolation)
 
