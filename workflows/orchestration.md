@@ -63,6 +63,12 @@ Three read-only advisors watch the main session. `astra` checks correctness, inv
 4. The lead validates once on the merged state. Sharpshooter memory keeps decisions across sessions, and autolearn is on.
 5. Parallel slices run as lanes: one owner, one branch, one worktree each (OMP `isolated: true`, or the `git-worktree-runner` skill outside OMP). The lead integrates lanes one at a time, gates once on the merged state, then removes each lane's worktree and branch.
 
+## Task briefs
+
+Delegated items use the brief template in [delegation-brief.md](delegation-brief.md). The brief names the requirement, the path from current to done behavior, and the pass criteria as commands a verifier can run unattended.
+
+The brief's pass criteria are the merge gate. Workers return ambiguity through the brief's question protocol instead of guessing scope, and the lead answers with a steering message that updates the brief.
+
 For an explicitly requested, bounded instruction comparison, use the [harness experiment guide](harness-experiment.md). A suggestion alone does not authorize an experiment.
 
 ## Without OMP
