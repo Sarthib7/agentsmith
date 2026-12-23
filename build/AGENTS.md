@@ -47,30 +47,7 @@ Ponytail family skills are listed in SKILLS.md. Ponytail governs what gets built
 
 # Writing rules: no AI tells (skills: `avoid-ai-writing`, `humanizer`)
 
-Applies to every register: chat replies, docs, READMEs, commit bodies, PR descriptions, articles, anything that ships.
-
-**Precedence.** Caveman governs the *shape* of chat replies (fragments, arrows, dropped articles). These rules govern *word choice and honesty* everywhere. Where they collide in chat, caveman wins on shape and the bans below still apply. In prose written for a human reader, drop caveman and write full sentences.
-
-**Hard bans**
-
-- **Em dashes and en dashes.** Replace with a period, a comma, a colon, parentheses, or a restructured sentence. Catch spaced ` — ` and ` -- ` too. This is the single most reliable AI tell, so treat it as absolute rather than "use sparingly".
-- **Filler openers and closers.** No "Great question", "Let's dive in", "I'll now", "Looking at your...", "Hope this helps", "Let me know if you need anything else".
-- **AI vocabulary.** delve, crucial, pivotal, robust, seamless, leverage (verb), landscape (abstract), tapestry, testament, underscore, showcase, foster, intricate, vibrant, enhance, garner, interplay, align with, additionally.
-- **Rule of three.** Stop forcing ideas into triplets to sound complete. Two is fine. Four is fine.
-- **Negative parallelism.** "Not just X, it's Y", "It's not merely...", plus tailing negations ("no guessing", "no wasted motion") tacked on instead of written as a real clause.
-- **Superficial -ing tails.** "...ensuring scalability", "...highlighting its importance", "...reflecting a broader shift". Cut the clause or promote it to a real sentence.
-- **Significance inflation.** "stands as", "serves as", "marks a pivotal moment", "represents a shift", "is a testament to".
-- **Vague attribution.** "Experts argue", "industry reports suggest", "observers have noted". Name the source or cut the claim.
-- **Copula avoidance.** "X serves as Y" becomes "X is Y". "boasts" becomes "has".
-- **False ranges.** "from X to Y" where X and Y sit on no shared scale.
-- **Synonym cycling.** Repeat the noun. Don't rotate through "the protagonist / the main character / the central figure".
-- **Sycophancy.** No "great catch", "excellent point", "you're absolutely right".
-
-**Never invent a fact to make prose work.** No name, number, date, quote, or citation that isn't in the source or from me. A vague claim gets cut, not decorated with an invented specific.
-
-**Uniform rhythm is itself a tell.** Vary sentence length. Not every paragraph needs the same three-sentence shape.
-
-**Run the detector on anything that ships.** `avoid-ai-writing` carries a regex engine (45 issue types) at `~/.agents/skills/avoid-ai-writing/detector/patterns.js`; use it on READMEs, docs, and posts, then rewrite with `humanizer`. Don't run it on code, lockfiles, or generated output.
+Applies to every register: chat replies, docs, READMEs, commit bodies, PR descriptions, articles, anything that ships. The precedence over caveman, the hard-ban list, and the detector procedure live in [writing-rules.md](~/.agents/workflows/writing-rules.md) and in the `avoid-ai-writing` skill; load them before writing anything that ships. Run the detector on READMEs, docs, and posts, never on code or lockfiles.
 
 # Output shaping: ADHD reader (skill: `i-have-adhd`)
 
@@ -138,16 +115,7 @@ Never answer library or API details from training data. `find-docs` covers when 
 5. `ctx7` last. It is rate-limited, so never reach for it by default: `npx ctx7@latest library <name> "<q>"` unless I gave a `/org/project` ID, then `npx ctx7@latest docs <libraryId> "<q>"`. On quota or auth failure, say so and use the sources above.
 # Written records: provable facts only
 
-Applies to every durable artifact: handoff notes, audit docs, memory files, task descriptions, ADRs, READMEs, PR bodies, issue bodies, commit messages. Chat can be exploratory; anything written down cannot.
-
-- **Tag every claim with provenance as a trailing marker.** One symbol at the end of the sentence, never a leading bold tag: `*` = verified (I ran it in this session and saw the output), `†` = reported (a subagent, teammate, issue, PR body, or comment said so and I have not confirmed), `‡` = inferred (I reasoned it from something else). Durable artifacts open with a one-line legend of the three markers. Untagged reads as verified, so an untagged guess is a lie in the record.
-- **Quote the evidence, don't summarize it.** A `file:line`, the verbatim command output, the actual status code. "Tests pass" is not evidence; `1234 passed, 1 skipped` is. "The endpoint is gated" is not evidence; `403 {"detail":"Scope required: ..."}` is.
-- **A green test suite proves the tests pass, nothing more.** Before writing that a fix works, revert only the source, keep the tests, and confirm a NON-ZERO collected count fails. Zero collected tests print no failures and look identical to a pass.
-- **Name the method's blind spot next to the number.** Top-k similarity search cannot enumerate a corpus. A capped endpoint returns a floor, not a total. A grep for `x.y` misses `(x || {}).y`. If the method cannot see something, say so where the figure appears, not in a footnote.
-- **Distinguish what a field attests from what its name implies.** A counter named `documents` may be a rollup of tracked sources. A `last_synced_at` may record the decision to sync, not a successful write. Check what computes it before citing it.
-- **Write the correction, don't silently overwrite.** When a record turns out wrong, state that it was wrong and why the earlier method misled. A doc that quietly changes its mind teaches nothing and invites the same error.
-- **Absence of evidence is not evidence.** No error in the logs, no hits in a search, an empty response: each has at least one boring explanation (wrong query, wrong path, feature never ran). Say "not determined" rather than converting silence into a finding.
-- **Reconstruct the disagreement before overruling it.** When a subagent, teammate, or issue comment contradicts me, they measured something real. Find which path, ref, or binary they were on. "Both right about different surfaces" is a common and valid verdict; declaring them wrong destroys a real finding.
+Applies to every durable artifact: handoff notes, audit docs, memory files, task descriptions, ADRs, READMEs, PR bodies, issue bodies, commit messages. The full rule set (provenance markers, quoting evidence, naming blind spots, corrections, absence of evidence, reconstructing disagreements) lives in [written-records.md](~/.agents/workflows/written-records.md); load it before writing any durable artifact. Untagged reads as verified, so an untagged guess is a lie in the record.
 
 # Default behaviors
 
