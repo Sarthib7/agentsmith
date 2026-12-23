@@ -3,6 +3,7 @@
 **Read `~/.agents/skills/SKILLS.md` before picking a skill.** It lists every installed skill with what it is for, when to use it, what not to use it for, and known gaps. Also reachable as `~/.claude/skills/SKILLS.md`. `SKILLS-INDEX.md` beside it is stale; ignore it.
 
 - **Reuse loaded guidance.** Read the catalog once per task. Reuse loaded policy and skills unless relevant content changed or context is missing.
+- **ignoredSkills holds the never-triggered families.** Glob patterns in `skills.ignoredSkills` in `~/omp-config/config.yml` keep unused skill families out of every session's injected catalog. Removing a glob re-admits the family from the next session on; the router catalog still documents it.
 - **Process skill first, implementation skill second.** "Let's build X" goes `superpowers:brainstorming`, then the build skill. "Fix this bug" goes `diagnose` (or `superpowers:systematic-debugging`), then the domain skill.
 - **One skill per job.** Two overlapping skills produce contradictory instructions. Pick the narrower one.
 - **Announce it in one line** before following it ("using X to Y") so I can veto.
