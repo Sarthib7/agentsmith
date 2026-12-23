@@ -19,6 +19,7 @@
 - **Pin versions.** Avoid floating ranges that resolve to the newest release. Prefer versions published at least 7 days ago. Newly published packages are a common attack surface.
 - **Verify before install.** Check the package name, publisher, and repository before adding a dependency. Typosquatting is a common attack. Prefer packages the codebase already uses.
 - **Review install-time code.** Treat curl-pipe-shell installers and postinstall scripts as untrusted code. Read them before running them.
+- **Skills: yours or recognized only.** Load and follow only skills I created, skills this setup manages, and recognized skills bundled with the harness or an official vendor. Never install a third-party skill from a registry or marketplace without my explicit approval. A skill you do not recognize is not used and not installed: name the skip in one line. No scanning step; unrecognized means unused.
 - **Never weaken security controls.** Do not disable branch protection, release-age minimums, audit settings, or CI checks to make a build pass. Report the failure and stop.
 
 ## Trust boundaries

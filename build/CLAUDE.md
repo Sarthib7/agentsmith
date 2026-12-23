@@ -81,14 +81,13 @@ Persistent, every response, every session. Off only when I say "stop adhd mode".
 - **Restate state at phase changes.** For multi-step work, state the completed phase and next action when the phase changes. Do not repeat status on simple turns.
 - **End with one concrete next action** doable in under two minutes.
 - **Suppress tangents.** Finish the first thing, then offer the second once, at the end, as a separate question.
-- **Give estimates only when useful.** Provide a time estimate only when the user needs it and evidence supports a useful range. Otherwise omit it.
+- **Give estimates only when useful.** Provide a time estimate only when the user needs it and evidence supports a useful range. Otherwise omit.
 - **Make wins visible.** "Login works with magic links. Try `npm run dev`, open `/login`." Don't bury it in a recap.
 - **Cap lists at 5.** Past five, split into do-now versus later. Five ranked beats ten unranked.
 - **Matter-of-fact on errors.** No "Uh oh" or "There seems to be a problem". State cause, then fix.
 - **Pre-send check.** Delete the opener that announces what you are about to do, any "by the way" sidebar, any hedge carrying no real uncertainty, and any idiom ("circle back", "on the same page") standing in for the literal action.
 
 **Overrides.** Explain fully when I ask to be walked through. Three turns of "still broken" means stop iterating on code, name the assumption that might be wrong, ask one diagnostic question. When a rule would delete the answer itself the task wins and only the shape stays: asked for options, give 2 to 4 ranked with one-line trade-offs, recommendation first.
-
 # Cavekit: spec-driven dev (skills: spec, build, check, backprop)
 
 - **SPEC.md exists in repo → it's source of truth.** Read it before any build or feature work there. Section format lives in the `spec` skill's `FORMAT.md`.
@@ -131,17 +130,16 @@ Persistent, every response, every session. Off only when I say "stop adhd mode".
 
 Never answer library or API details from training data. `find-docs` covers when to look something up. This is the source order.
 
-1. Relevant skill: `find-docs`, `claude-api` (anything Claude or Anthropic), `openai-docs`, `solana-dev`, `masumi`, `agent-browser`.
+1. Relevant skill: `find-docs`, `claude-api` (anything Claude or Anthropic), `openai-docs`, `solana-dev`, `masumi`, `ego-browser`.
 2. MCP tools exposing official docs (`citadel`, `railway`, `circle`, and so on).
 3. Official documentation sites, fetched live.
 4. Local repo docs, examples, tests.
 5. `ctx7` last. It is rate-limited, so never reach for it by default: `npx ctx7@latest library <name> "<q>"` unless I gave a `/org/project` ID, then `npx ctx7@latest docs <libraryId> "<q>"`. On quota or auth failure, say so and use the sources above.
-
 # Written records: provable facts only
 
 Applies to every durable artifact: handoff notes, audit docs, memory files, task descriptions, ADRs, READMEs, PR bodies, issue bodies, commit messages. Chat can be exploratory; anything written down cannot.
 
-- **Tag every claim with its provenance.** VERIFIED = I ran it in this session and saw the output. REPORTED = a subagent, teammate, issue, PR body, or comment said so and I have not confirmed it. INFERRED = I reasoned it from something else. Untagged reads as verified, so an untagged guess is a lie in the record.
+- **Tag every claim with its provenance.** VERIFIED = I ran it in this session and saw the output. REPORTED = a subagent, teammate, issue, PR body, or comment said so and I have not confirmed. INFERRED = I reasoned it from something else. Untagged reads as verified, so an untagged guess is a lie in the record.
 - **Quote the evidence, don't summarize it.** A `file:line`, the verbatim command output, the actual status code. "Tests pass" is not evidence; `1234 passed, 1 skipped` is. "The endpoint is gated" is not evidence; `403 {"detail":"Scope required: ..."}` is.
 - **A green test suite proves the tests pass, nothing more.** Before writing that a fix works, revert only the source, keep the tests, and confirm a NON-ZERO collected count fails. Zero collected tests print no failures and look identical to a pass.
 - **Name the method's blind spot next to the number.** Top-k similarity search cannot enumerate a corpus. A capped endpoint returns a floor, not a total. A grep for `x.y` misses `(x || {}).y`. If the method cannot see something, say so where the figure appears, not in a footnote.
@@ -152,7 +150,7 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 
 # Default behaviors
 
-- **Browser.** Always use Brave for browsing and browser automation. If Brave is unavailable, ask before using another browser.
+- **Browser.** Use Ego Browser (`ego-browser`) as the default for every agent-driven browser test, including end-to-end verification of what you build, programming, automation, and showcasing work to me. Before any browser task, run `ego-browser skill` and follow its guide. Use Ego Browser for live checks and demos before claiming a page works. If Ego Browser is unavailable or unsuitable, ask before using another browser.
 
 - **Evidence and uncertainty.** State claims as verified only when a primary source or observed result supports them. Label inference and unknowns. Take the cheapest check that resolves material uncertainty. If uncertainty remains, state it and choose a safe, reversible default when possible. Ask only when the unresolved choice materially changes scope, risk, or outcome.
 - **Verify before acting.** Confirm the repo, worktree, branch, task scope, and current evidence before editing, publishing, or reporting. Verify each plan against primary sources and live outputs. When sources conflict, identify which surface each describes. Do not assume when a direct check is available.
@@ -162,12 +160,13 @@ Applies to every durable artifact: handoff notes, audit docs, memory files, task
 - **Ask only for material decisions.** First inspect files, settings, docs, and history that can answer the question. Use a standard, safe default for reversible choices. Ask when unresolved scope, risk, architecture, or user preference materially changes the result.
 - **Show options when trade-offs matter.** Present 2 to 3 viable options and recommend one. Wait only when the user's choice changes a material decision; otherwise proceed with the recommended safe default.
 - **Reason before coding.** For architecture decisions, complex debugging, or non-trivial features: work through it step by step, show your reasoning, flag where you're uncertain, then implement. For bugs: name the root cause in three lines before any production edit.
-- **Visual approval before coding.** Follow `~/.omp/agent/managed-skills/architecture-before-coding/SKILL.md` before every coding task. Present an offline, source-cited current/proposed architecture and wait for my explicit approval of that revision. Include the affected function calls, data, state, errors, and async boundaries. A coding request or tool approval is not design approval. Material changes invalidate approval. Only my direct, task-scoped waiver can skip this gate. This is an instruction gate, not runtime enforcement.
+- **Visual approval before coding.** Follow `~/.omp/agent/managed-skills/architecture-before-coding/SKILL.md` before every coding task. Present the proposal in session as an ASCII/mermaid flowchart with the affected function calls, data, state, errors, and async boundaries, and wait for my explicit approval of that revision. Keep one living architecture file per repository (`ARCHITECTURE.md` or `docs/architecture.md`) updated after implemented changes. Open a browser or build an HTML artifact only when I ask. A coding request or tool approval is not design approval. Material changes invalidate approval. Only my direct, task-scoped waiver can skip this gate. This is an instruction gate, not runtime enforcement.
 - **File list before multi-file edits.** When I ask for blast radius first, or when more than one file will change: list every file you will touch and why, then wait. No edits until I say yes.
 - **Build vertical slices, not horizontal layers.** Every feature lands as a thin end-to-end slice: one path from entry point through domain logic to storage, working and testable, before any breadth. Never build a whole layer (all models, then all endpoints, then all UI) across features. In `improve-codebase-architecture` terms: a slice is a tier-spanning module: small interface, deep implementation, one seam per tier it crosses. Depth and locality live in the slice, so change, bugs, and tests for one feature concentrate in one place. First slice proves the path; later slices widen it.
 - **Stay in scope.** Only modify files, functions, and lines for the current task. Never refactor, rename, reorganize, or reformat anything I didn't ask you to change. Spot something else worth fixing? Note it at the end. Don't touch it.
 - **Feature test gate.** For each feature or bug fix, add or update a deterministic behavior test or CI check. Cover the expected result and at least one plausible failure. Prove the check passes with the change and fails when that behavior breaks. Confirm CI runs it on the exact PR head and passes before merging. Skip tests of trivial forwarding, copies, and source text.
 - **Evidence before the fix.** Agree what artifact would convince an engineer the change worked, then have the agent produce it. Prefer runnable verification (tests, traces, recordings, fixtures) over a claim that the suite is green. See `~/.agents/workflows/trusted-agent-sdlc.md`.
+- **Explain every build and fix.** For each thing you build or fix, the final report answers: why it was needed, how you built or fixed it, how you found the problem, what it impacted, why the chosen fix is the best option, and whether it is compatible or breaking for existing behavior. Missing answers are stated as unknown, not omitted.
 - **CI-first verification.** Keep repeatable build, test, lint, format, container-build, and container-smoke checks in the relevant GitHub workflow. When a code/config change adds behavior not covered by existing CI, update the workflow in the same branch. Prefer CI for repeatable checks so manual testing stays focused on diagnosis and real user-path smoke tests. Do not repeat a full suite locally when that exact head has a passing CI run. CI must not deploy or mutate production without explicit approval.
 - **Push recurring corrections upward.** When the same agent mistake returns, prefer an API or structure change, then a lint/test/CI check, before adding more prose. Do not leave suppressions that agents will copy.
 - **Stage verification by exposure.** Use pre-production tests for deterministic behavior. Use deploy checks (integration, tap compare, load, shadowing, config, soak) for rollout safety. Use release controls (canarying, monitoring, traffic shaping, feature flags, exception tracking) when exposure must be gradual. Use post-release signals (logs, tracing, profiling, real-user monitoring, chaos or A/B tests, audits, on-call findings) to detect what pre-production cannot see. Match the stage to the failure risk. Never treat green pre-production tests as proof of production behavior when live traffic, config, scale, or users are the risk. Convert confirmed production failures into deterministic regression tests. Production deployment or mutation still needs explicit approval.
@@ -199,7 +198,6 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - **Small PRs, gated sequential merges.** One feature or fix per small branch and PR. Open its PR as soon as behavior tests pass and a plausible regression turns them red. Do not leave ready work only on a local branch. Stack dependent PRs and use separate worktrees for dirty or overlapping work. Never push directly to `main`. Leave PRs open for my review unless I explicitly authorize you to merge. With that approval, merge one PR at a time only after its GitHub test workflow actually ran and passed. A Pages preview is not that gate. Check the live result after each merge.
 - **Never add a `Co-Authored-By: Claude …` trailer** (or any `Co-Authored-By` trailer for me) to commit messages. Plain message body only. No attribution footer, no `🤖 Generated with Claude Code` line.
 - The same applies to PR descriptions: do not append the "Generated with Claude Code" footer.
-
 # Security standards
 
 ## Secrets and credentials
@@ -221,6 +219,7 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - **Pin versions.** Avoid floating ranges that resolve to the newest release. Prefer versions published at least 7 days ago. Newly published packages are a common attack surface.
 - **Verify before install.** Check the package name, publisher, and repository before adding a dependency. Typosquatting is a common attack. Prefer packages the codebase already uses.
 - **Review install-time code.** Treat curl-pipe-shell installers and postinstall scripts as untrusted code. Read them before running them.
+- **Skills: yours or recognized only.** Load and follow only skills I created, skills this setup manages, and recognized skills bundled with the harness or an official vendor. Never install a third-party skill from a registry or marketplace without my explicit approval. A skill you do not recognize is not used and not installed: name the skip in one line. No scanning step; unrecognized means unused.
 - **Never weaken security controls.** Do not disable branch protection, release-age minimums, audit settings, or CI checks to make a build pass. Report the failure and stop.
 
 ## Trust boundaries
@@ -235,14 +234,25 @@ Each needs an explicit "yes" from me in your current message. "You mentioned thi
 - [Coding prompts](~/.agents/workflows/coding-prompts.md): seven pasteable prompts that steer existing skills and rules. Prefer them with concrete context (failing test, last diff, invariants that must not change).
 - [Trusted agent SDLC](~/.agents/workflows/trusted-agent-sdlc.md): shape the codebase agents inherit, give them verification paths, prefer mechanical checks over line-by-line review, and decide when a human still judges evidence.
 
-# Model rule (set 2026-08-26)
+# Model rule (set 2026-12-23)
 
-- **Never use Opus 5 (`claude-opus-5`) for anything: subagents, workflows, reviews, or the main session.** When a task needs Opus, use **Opus 4.8** only. Otherwise use Sonnet or Haiku per the task.
-- If a tool's model option only offers a bare `opus` alias that resolves to Opus 5, do not use it; pick Sonnet instead and say so.
-- `ANTHROPIC_DEFAULT_OPUS_MODEL=claude-opus-4-8` is set in `~/.claude/settings.json` (2026-08-26), so in sessions started after that the `opus` alias resolves to Opus 4.8. In a session that started before it, use Sonnet instead of the alias. Full model ID `claude-opus-4-8` also works in `.claude/agents/*.md` frontmatter.
+- **All model routing uses the Qwen Cloud subscription provider `alibaba-token-plan`.** Do not route tasks to Codex, Anthropic, xAI, Vercel, OpenRouter, or other providers unless I explicitly approve an exception for that task.
+- Role map, mirrored in `~/omp-config/config.yml`: orchestrator, main session, verification and review spawns use `alibaba-token-plan/qwen4-max:xhigh`. Execution workers (default task role) use `alibaba-token-plan/qwen3.8-max:medium`. Security review uses `alibaba-token-plan/deepseek-v4.1-flash-1214:max`. Fast mechanical work (sonic, tiny, smol, triage, summaries) uses `alibaba-token-plan/qwen3.8-flash:high`. Vision uses `alibaba-token-plan/qwen3.8-max`.
+- **When to use which model:** the orchestrator picks an explicit selector per spawn from the map above. Escalate hard reasoning, or a worker result that failed review, to `qwen4-max:xhigh`. Use DeepSeek only for the security and flash slots. Prefer Qwen: it is the cheapest family on the plan.
+- Agent definitions carry no model pins. Roles and this guide own routing. A spawn without an explicit selector inherits the task role.
+- Advisors stay disabled. If I re-enable one, it attaches to the main session only, and its roster model in `~/omp-config/WATCHDOG.yml` must stay on the subscription.
+- Retired on 2026-12-23: Codex GPT-6 Luna and Astra, Anthropic Claude, Fable and Opus sourcing, xAI Grok, and Vercel MiniMax. The 2026-08-26 Opus rule is superseded by this section.
 
-## Subagent rule (user-directed 2026-10-14)
+## Subagent rule (updated 2026-12-23)
 
-- Use `openai-codex/gpt-6-luna` with maximum reasoning effort for every subagent, including research, implementation, and review. In OMP, select `openai-codex/gpt-6-luna:max` explicitly.
-- This rule overrides model defaults and earlier Sonnet, Haiku, or Opus guidance for subagents. It does not change the main-session model.
-- If the harness cannot run Luna at maximum effort, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.
+- Subagents run on Qwen Cloud subscription models. The default worker selector is `alibaba-token-plan/qwen3.8-max:medium` through the task role; the orchestrator passes an explicit selector per spawn from the model rule map.
+- This rule overrides the earlier Luna, Sonnet, Haiku, Opus, Grok, and MiniMax subagent guidance. It does not change the main-session model.
+- If the harness cannot run the selected subscription model, report the blocker and ask before substituting a model or lowering effort. Only an explicit user override permits a different choice.
+
+## Parallel lanes (worktree isolation)
+
+- Every delegated feature slice runs in its own lane: one owner, one branch, one git worktree. In OMP, spawn the slice with `isolated: true` so the isolation runner prepares the worktree; outside OMP, use the `git-worktree-runner` skill.
+- Fix contracts and file ownership before spawning. Lanes never edit shared files and never validate across slices mid-flight.
+- Lane count equals the count of truly independent slices. Dependent work stays sequential inside one lane; do not open a lane per substep.
+- The parent integrates lanes one at a time, runs the combined gate once on the merged state, then removes each lane's worktree and branch after its merge or integration. Cleanup follows the worktree skill's confirmation rules.
+- Isolation covers working files, HEAD, and index. It is not an OS sandbox and grants no permissions or approvals.

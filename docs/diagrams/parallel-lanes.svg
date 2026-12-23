@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-labelledby="title desc" style="font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#f7f6f2">
+  <title id="title">Parallel lanes: one slice, one owner, one worktree</title>
+  <desc id="desc">The orchestrator fixes contracts and file ownership, then each independent slice runs in its own lane: one owner, one branch, one git worktree, created by OMP task isolation or the git-worktree-runner skill outside OMP. Lanes never edit shared files. The parent integrates lanes one at a time, runs the combined gate once on the merged state, then removes each worktree and branch.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 10 4 0 8Z" fill="#64665e"/></marker></defs>
+  <g fill="none" stroke="#64665e" stroke-width="2">
+    <path d="M200 130H225V85H250" marker-end="url(#arrow)"/>
+    <path d="M200 205H250" marker-end="url(#arrow)"/>
+    <path d="M200 280H225V325H250" marker-end="url(#arrow)"/>
+    <path d="M450 85H475V160H500" marker-end="url(#arrow)"/>
+    <path d="M450 205H500" marker-end="url(#arrow)"/>
+    <path d="M450 325H475V250H500" marker-end="url(#arrow)"/>
+    <path d="M700 205H740" marker-end="url(#arrow)" stroke-dasharray="8 6"/>
+  </g>
+  <text x="480" y="34" text-anchor="middle" fill="#64665e" font-size="16" font-weight="650">PARALLEL LANES · ONE SLICE, ONE OWNER, ONE WORKTREE</text>
+  <g>
+    <rect x="20" y="150" width="180" height="110" rx="8" fill="#fff0e8" stroke="#c2381c" stroke-width="2"/>
+    <text x="110" y="185" text-anchor="middle" fill="#20211e" font-size="18" font-weight="700">Slice plan</text>
+    <text x="110" y="215" text-anchor="middle" fill="#64665e" font-size="15">contracts fixed first</text>
+    <text x="110" y="240" text-anchor="middle" fill="#64665e" font-size="15">ownership per file</text>
+    <rect x="250" y="40" width="200" height="90" rx="8" fill="#fffefa" stroke="#20211e" stroke-width="2"/>
+    <text x="350" y="70" text-anchor="middle" fill="#20211e" font-size="16" font-weight="700">Lane A · worktree</text>
+    <text x="350" y="95" text-anchor="middle" fill="#64665e" font-size="15">OMP isolated: true</text>
+    <text x="350" y="118" text-anchor="middle" fill="#64665e" font-size="15">one owner · one branch</text>
+    <rect x="250" y="160" width="200" height="90" rx="8" fill="#fffefa" stroke="#20211e" stroke-width="2"/>
+    <text x="350" y="190" text-anchor="middle" fill="#20211e" font-size="16" font-weight="700">Lane B · worktree</text>
+    <text x="350" y="215" text-anchor="middle" fill="#64665e" font-size="15">OMP isolated: true</text>
+    <text x="350" y="238" text-anchor="middle" fill="#64665e" font-size="15">no shared-file edits</text>
+    <rect x="250" y="280" width="200" height="90" rx="8" fill="#fffefa" stroke="#dcded4" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="350" y="310" text-anchor="middle" fill="#20211e" font-size="16" font-weight="700">Lane C · worktree</text>
+    <text x="350" y="335" text-anchor="middle" fill="#64665e" font-size="15">git-worktree-runner</text>
+    <text x="350" y="358" text-anchor="middle" fill="#64665e" font-size="15">outside OMP</text>
+    <rect x="500" y="150" width="200" height="110" rx="8" fill="#fffefa" stroke="#20211e" stroke-width="2"/>
+    <text x="600" y="185" text-anchor="middle" fill="#20211e" font-size="17" font-weight="700">Parent integrates</text>
+    <text x="600" y="215" text-anchor="middle" fill="#64665e" font-size="15">sequential merge</text>
+    <text x="600" y="240" text-anchor="middle" fill="#64665e" font-size="15">gate once on merged</text>
+    <rect x="740" y="150" width="200" height="110" rx="8" fill="#fffefa" stroke="#dcded4" stroke-width="2"/>
+    <text x="840" y="185" text-anchor="middle" fill="#20211e" font-size="17" font-weight="700">Lane cleanup</text>
+    <text x="840" y="215" text-anchor="middle" fill="#64665e" font-size="15">worktree + branch removed</text>
+    <text x="840" y="240" text-anchor="middle" fill="#64665e" font-size="15">after merge or PR</text>
+  </g>
+  <text x="480" y="408" text-anchor="middle" fill="#64665e" font-size="15">Lanes share Git objects, refs, and remotes · isolation covers working files, HEAD, and index only · dependent work stays sequential in one lane</text>
+</svg>

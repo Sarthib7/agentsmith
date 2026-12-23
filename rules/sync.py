@@ -43,10 +43,6 @@ REQUIRED = (
         "(../workflows/orchestration.md)",
     ),
     (
-        "is set in `~/.claude/settings.json` (2026-08-26)",
-        "is set in the live Claude `settings.json` (2026-08-26; shape in `settings.example.json`)",
-    ),
-    (
         f"Canonical source: {SOURCE}. All harness entrypoints MUST symlink to this file.",
         "Canonical source: ~/AGENTS.md. Point each installed harness entrypoint to this shared file.",
     ),
@@ -100,6 +96,9 @@ REQUIRED = (
 OPTIONAL = (
     ("~/.claude/skills/", "skills/"),
     ("~/.agents/skills/", "skills/"),
+    ("~/.agents/workflows/", "../workflows/"),
+    ("`~/omp-config/config.yml`", "[omp-config.example.yml](omp-config.example.yml)"),
+    ("`~/omp-config/WATCHDOG.yml`", "the harness advisor config"),
 )
 
 
